@@ -88,7 +88,7 @@ Everything here is work in progress.
 
 ### Radio and modes
 
-- **Radio Wizard** (Modes tab): click a switch in the drawing of your radio and choose what each position does, or start from a preset. It writes the modes to the flight controller and creates the matching model file for the radio. 46 EdgeTX entries, 27 Ethos variants (beta) and your own radios. So far I have tried it on one real transmitter, a FrSky Horus X10. **Check every switch in the Modes tab with the propellers off before you fly.**
+- **Radio Wizard** (Modes tab): click a switch in the drawing of your radio and choose what each position does, or start from a preset. It writes the modes to the flight controller and creates the matching model file for the radio. 46 EdgeTX entries, 27 Ethos variants (beta) and your own radios. I have tested it on four real transmitters: FrSky Horus X10, FrSky Taranis X9 Lite, RadioMaster GX12 and RadioMaster Pocket. **Check every switch in the Modes tab with the propellers off before you fly.**
 - **Glider modes** (Modes tab): camber (speed, neutral, thermal) and butterfly, once the Servo Wizard has set up the flaps.
 
 ### Servo tester
