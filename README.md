@@ -25,7 +25,7 @@ It is a complete Configurator with matching firmware for 295 flight controller t
 
 **Which INAV is inside:** the firmware contains INAV 10.0 RC2 plus the INAV development state of 26 December 2026, the Configurator the state of 27 December 2026. **The final INAV 10.0 can be different** and can have bug fixes that are missing here.
 
-**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.1, see the [changelog](#changelog)
+**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.2, see the [changelog](#changelog)
 
 ## Why I made this
 
@@ -136,9 +136,17 @@ Everything here is work in progress.
 
 The complete instructions are in `README-TESTERS.txt` in every download.
 
-**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.1" in the CLI (`version`) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
+**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.1" in the CLI (`version`; Beta 1.2 brings the same firmware) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
 
 ## Changelog
+
+### Beta 1.2, 28 December 2026
+
+Two fixes for the Servo Wizard and the Throws Wizard, both for rare cases on the bench while a wizard is open. **Only the Configurator is new. If you have flashed Beta 1.1, you do not need to flash again:** the firmware is the same, `version` in the CLI still says "Beta 1.1". Coming from Beta 1.0, please flash.
+
+- **Armed while a wizard is open:** the wizards switch the model to MANUAL while they are open. If you armed meanwhile, it stayed in MANUAL. Now MANUAL goes off at once and comes back after disarming. Still: close the wizard and power cycle the flight controller, including the battery, before you fly.
+- **Connection trouble while the servos are being identified:** if the wizard could not put the servo settings back, it forgot about it, and the servos stayed off center until the next power cycle. Now it remembers and puts them back when you leave the wizard.
+- **Windows:** ending the built-in simulator (SITL) uses a more reliable command.
 
 ### Beta 1.1, 28 December 2026
 
