@@ -38,7 +38,7 @@ It can be **any flight controller** with a firmware file in this build. It does 
 - only the tail, with just the tail servos plugged in
 - a single servo, to see whether it still works
 
-So that old board in the drawer, an F411 Wing or an F722 nobody wants to fly any more, becomes your servo tester. Flash it once with full chip erase, plug in the servos from **S3** on, done. **S1 and S2 always stay silent** in the servo tester, because that is where the motors usually are. Servos need their own power from a battery or BEC, USB is usually not enough.
+So that old board in the drawer, an F411 Wing or an F722 nobody wants to fly any more, becomes your servo tester. Flash it once with full chip erase, plug in the servos from **S3** on, done. The servo tester **never drives S1 and S2**, because that is where the motors usually are. Servos need their own power from a battery or BEC, USB is usually not enough.
 
 **2. The model is built: set it up by looking at it.**
 You describe your airplane. Then one servo moves at a time, and you click on a 3D model which surface moved and in which direction. You do not need to know which channel or output it is on, or whether it is reversed. The wizard works that out and writes the complete mixer. This is most useful where mixing by hand gets hard:
@@ -93,7 +93,7 @@ Everything here is work in progress.
 
 ### Servo tester
 
-- **Servo Tester** (button next to Connect): any flight controller becomes a servo tester, to center servos and set up linkages, inside or outside of the airframe. One slider per output from S3 on, PWM and S.Bus. **Propellers off and ESCs unplugged.** S1 and S2 stay silent, but without a configured mixer it cannot know whether an ESC is connected to one of the other outputs.
+- **Servo Tester** (button next to Connect): any flight controller becomes a servo tester, to center servos and set up linkages, inside or outside of the airframe. One slider per output from S3 on, PWM and S.Bus. **Propellers off and ESCs unplugged.** It never drives S1 and S2. With a saved mixer, motor outputs stay motor outputs and may still carry their normal idle signal. Without a mixer it cannot know whether an ESC is connected to one of the outputs from S3 on.
 
 ### Firmware
 
