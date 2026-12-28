@@ -27,6 +27,12 @@ It is a complete Configurator with matching firmware for 295 flight controller t
 
 **[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.2, see the [changelog](#changelog)
 
+## Watch it first
+
+[![Video: INAV setup without the mixer headache](https://img.youtube.com/vi/fDtDe4TRv8Q/maxresdefault.jpg)](https://www.youtube.com/watch?v=fDtDe4TRv8Q)
+
+**[Watch the video on YouTube](https://www.youtube.com/watch?v=fDtDe4TRv8Q)** (5 minutes): what the new features look like.
+
 ## Why I made this
 
 INAV can do almost everything. Getting there means thinking the way the flight controller does: channels, mixer rules, outputs, weights, logic conditions. Most of us think in airplanes. So I turned it around: **the Configurator follows the way you build a model**, and the numbers are its job.
