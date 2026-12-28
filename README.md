@@ -6,7 +6,6 @@
 >
 > - **Mixer weights:** we do not know whether the weights are right for every mixer preset. This applies above all to **VTOL**.
 > - **PID and FF:** we do not know whether the stock PID and FF values fit every mixer preset. This applies above all to **larger wingspans**.
-> - **Not flown yet:** everything here was tested in simulation and by unit tests. We have not flown this version, and at the time of the release we had not flashed it to a real board either.
 >
 > This is a simple test build. It exists to collect experience.
 
@@ -21,7 +20,15 @@ It is a complete Configurator with matching firmware for 295 flight controller t
 INAV can do almost everything. Getting there means thinking the way the flight controller does: channels, mixer rules, outputs, weights, logic conditions. Most of us think in airplanes. So we turned it around: **the Configurator follows the way you build a model**, and the numbers are its job.
 
 **1. You are still building: a servo tester.**
-The first thing you need on the bench is not a mixer. You want to center the servos, fit the horns, make the linkages and see how far a surface can travel. That is what a servo tester is for. Now the flight controller you are going to install anyway does it, before anything is configured. You need no extra device.
+The first thing you need on the bench is not a mixer. You want to center the servos, fit the horns, make the linkages and see how far a surface can travel. That is what a servo tester is for. Now a flight controller does it, before anything is configured.
+
+It can be **any flight controller** with a firmware file in this build. It does not have to be the one that goes into the model, and it does not have to be installed anywhere. Put it on the bench and connect only what you are working on:
+
+- one wing, to center its servos and set the linkages
+- only the tail, with just the tail servos plugged in
+- a single servo, to see whether it still works
+
+So that old board in the drawer, an F411 Wing or an F722 nobody wants to fly any more, becomes your servo tester. Flash it once with full chip erase, plug in the servos from **S3** on, done. **S1 and S2 always stay silent** in the servo tester, because that is where the motors usually are. Servos need their own power from a battery or BEC, USB is usually not enough.
 
 **2. The model is built: set it up by looking at it.**
 You describe your airplane. Then one servo moves at a time, and you click on a 3D model which surface moved and in which direction. You do not need to know which channel or output it is on, or whether it is reversed. The wizard works that out and writes the complete mixer. This is most useful where mixing by hand gets hard:
@@ -76,7 +83,7 @@ Everything here is work in progress.
 
 ### Servo tester
 
-- **Servo Tester** (button next to Connect): the flight controller becomes a servo tester, to center servos and set up linkages before anything is configured. One slider per output, PWM and S.Bus. **Propellers off and ESCs unplugged.** Without a configured mixer it cannot know which output has an ESC.
+- **Servo Tester** (button next to Connect): any flight controller becomes a servo tester, to center servos and set up linkages, inside or outside of the airframe. One slider per output from S3 on, PWM and S.Bus. **Propellers off and ESCs unplugged.** S1 and S2 stay silent, but without a configured mixer it cannot know whether an ESC is connected to one of the other outputs.
 
 ### Firmware
 
