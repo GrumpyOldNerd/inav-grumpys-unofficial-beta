@@ -51,7 +51,7 @@ You describe your airplane. Then one servo moves at a time, and you click on a 3
 After that you set the throws with sliders, on the same picture.
 
 **3. The radio: put the functions where your fingers are.**
-You see a drawing of your transmitter and drag the functions onto the switches. The Configurator writes the modes to the flight controller and creates the matching model for the radio. You do not have to build mixes, channels and outputs in the radio yourself.
+You see a drawing of your transmitter, click a switch and choose what each position does. The Configurator writes the modes to the flight controller and creates the matching model for the radio. You do not have to build mixes, channels and outputs in the radio yourself.
 
 - **EdgeTX:** every handheld transmitter with two gimbals in the EdgeTX source code (version 2.12), except those with only four switches
 - **Ethos (beta):** FrSky Tandem, Twin X Lite and X14, KAVAN V15 and V20, Turnigy T14, in all their variants
@@ -88,7 +88,7 @@ Everything here is work in progress.
 
 ### Radio and modes
 
-- **Radio Wizard** (Modes tab): drag the functions onto the switches in a drawing of your radio, or start from a preset. It writes the modes to the flight controller and creates the matching model file for the radio. 46 EdgeTX entries, 27 Ethos variants (beta) and your own radios. So far I have tried it on one real transmitter, a FrSky Horus X10. **Check every switch in the Modes tab with the propellers off before you fly.**
+- **Radio Wizard** (Modes tab): click a switch in the drawing of your radio and choose what each position does, or start from a preset. It writes the modes to the flight controller and creates the matching model file for the radio. 46 EdgeTX entries, 27 Ethos variants (beta) and your own radios. So far I have tried it on one real transmitter, a FrSky Horus X10. **Check every switch in the Modes tab with the propellers off before you fly.**
 - **Glider modes** (Modes tab): camber (speed, neutral, thermal) and butterfly, once the Servo Wizard has set up the flaps.
 
 ### Servo tester
