@@ -4,20 +4,30 @@
 > ## WARNING: TEST BUILD
 > **No warranty of any kind, crashes included. You flash it and you fly it at your own risk.**
 >
-> - **Mixer weights:** we do not know whether the weights are right for every single mixer preset. This applies above all to **VTOL**. We need your help to figure this out.
-> - **PID and FF:** we do not know whether the stock PID and FF values fit every mixer preset. This applies above all to **larger wingspans**.
+> - **Mixer weights:** I do not know whether the weights are right for every single mixer preset. This applies above all to **VTOL**. I need your help to figure this out.
+> - **PID and FF:** I do not know whether the stock PID and FF values fit every mixer preset. This applies above all to **larger wingspans**.
 >
-> This is a simple test build. It exists to collect experience.
+> This is a simple test build.
+
+> [!IMPORTANT]
+> ## I NEED YOUR LOGS
+> **This build exists to collect experience, and mine alone is not enough. I need testers**, above all for **larger wingspans, VTOL and tail sitters**.
+>
+> **If you download it, please be so kind and send me your logs.** Good flights and bad ones. Without logs I cannot check the presets, and I cannot fix them.
+>
+> **[Send logs here](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/issues/new/choose)**
 
 **This is not an official INAV release and not supported by the INAV project.** Please do not report problems with it to the INAV developers, report them [here](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/issues).
 
 It is a complete Configurator with matching firmware for 295 flight controller targets inside. It installs next to an official INAV Configurator and keeps its own settings.
 
+**Which INAV is inside:** the firmware contains INAV 10.0 RC2 plus the INAV development state of 26 December 2026, the Configurator the state of 27 December 2026. **The final INAV 10.0 can be different** and can have bug fixes that are missing here.
+
 **[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**
 
-## Why we made this
+## Why I made this
 
-INAV can do almost everything. Getting there means thinking the way the flight controller does: channels, mixer rules, outputs, weights, logic conditions. Most of us think in airplanes. So we turned it around: **the Configurator follows the way you build a model**, and the numbers are its job.
+INAV can do almost everything. Getting there means thinking the way the flight controller does: channels, mixer rules, outputs, weights, logic conditions. Most of us think in airplanes. So I turned it around: **the Configurator follows the way you build a model**, and the numbers are its job.
 
 **1. You are still building: a servo tester.**
 The first thing you need on the bench is not a mixer. You want to center the servos, fit the horns, make the linkages and see how far a surface can travel. That is what a servo tester is for. Now a flight controller does it, before anything is configured.
@@ -51,13 +61,13 @@ You see a drawing of your transmitter and drag the functions onto the switches. 
 
 The focus is on one thing: **user-friendliness**. If you got stuck somewhere, that is a bug report too. Please send it.
 
-## Please send us your data
+## Please send me your logs
 
-We ask everyone who downloads this build to tell us how it went, good or bad. Only then can we adjust the presets. [Open a report](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/issues/new/choose) with:
+**Everyone who downloads this build: please send me a log.** Even if everything worked, a log of a good flight tells me that a preset is right. The bigger or the more unusual your model, the more I need it. [Open a report](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/issues/new/choose) with:
 
 - **The aircraft:** type, wingspan, weight, motors and propellers, number of servos, airspeed sensor yes or no
 - **The setup:** flight controller, mixer preset, `diff all` from the CLI
-- **The flight:** a blackbox log, and what you noticed (oscillation, sluggish, drops a wing, wrong surface, transition)
+- **The flight: a blackbox log**, the most important part, and what you noticed (oscillation, sluggish, drops a wing, wrong surface, transition)
 - **What you changed:** your PID, FF and rates, if you tuned them
 
 **Before you post a file:** `diff all` and blackbox logs can contain your home position (GPS coordinates, safehomes, missions). Remove what you do not want to be public. GitHub takes attachments up to 25 MB, zip your logs.
@@ -78,7 +88,7 @@ Everything here is work in progress.
 
 ### Radio and modes
 
-- **Radio Wizard** (Modes tab): drag the functions onto the switches in a drawing of your radio, or start from a preset. It writes the modes to the flight controller and creates the matching model file for the radio. 46 EdgeTX entries, 27 Ethos variants (beta) and your own radios. So far we have tried it on one real transmitter, a FrSky Horus X10. **Check every switch in the Modes tab with the propellers off before you fly.**
+- **Radio Wizard** (Modes tab): drag the functions onto the switches in a drawing of your radio, or start from a preset. It writes the modes to the flight controller and creates the matching model file for the radio. 46 EdgeTX entries, 27 Ethos variants (beta) and your own radios. So far I have tried it on one real transmitter, a FrSky Horus X10. **Check every switch in the Modes tab with the propellers off before you fly.**
 - **Glider modes** (Modes tab): camber (speed, neutral, thermal) and butterfly, once the Servo Wizard has set up the flaps.
 
 ### Servo tester
@@ -106,9 +116,10 @@ Everything here is work in progress.
 1. **Back up first:** connect with your current Configurator, enter `diff all` in the CLI and save the text. Note the motor direction and the tables of the Mixer tab.
 2. **Install** the file for your system from the [download page](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases). The files are not signed, so Windows and macOS show a warning.
 3. **Flash:** Firmware Flasher, choose your board, "Load Firmware", switch on **Full chip erase**, "Flash Firmware". The firmware comes with the Configurator, no internet needed.
-4. **Set up** as usual and compare the Mixer tab with your notes.
+4. **Set up** as usual and compare the Mixer tab with your notes. **Switch on blackbox logging**, on the SD card or the flash of the board.
 5. **Before the first flight, propellers off:** every surface in MANUAL and in a stabilised mode, motor order and direction, arming, failsafe. Then a range check.
 6. **First flight** high enough, in the mode you know best, one new thing at a time.
+7. **After the flight: [send me the log](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/issues/new/choose).** Please.
 
 The complete instructions are in `README-TESTERS.txt` in every download.
 

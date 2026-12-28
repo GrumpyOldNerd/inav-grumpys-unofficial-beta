@@ -1,10 +1,10 @@
 name: Flight or setup report
-description: Tell us how the beta worked on your aircraft, good or bad
+description: Send me your log and tell me how the beta worked on your aircraft, good or bad
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you. Your data decides which presets we adjust.
+        Thank you! **Your blackbox log is the most important part**, it decides which presets I adjust. Logs of good flights help too.
         **Please check your files before you post them:** `diff all` and blackbox logs can contain your home position (GPS coordinates, safehomes, missions).
   - type: dropdown
     id: kind
@@ -63,5 +63,5 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: Blackbox log, screenshots, video
+      label: Blackbox log (please!), screenshots, video
       description: Drop the files here. GitHub takes up to 25 MB per file, please zip logs.
