@@ -89,6 +89,7 @@ Everything here is work in progress.
 ### Setting up an aircraft
 
 - **Servo Wizard** (Mixer tab): describe your airplane, then each servo moves once and you click on a 3D model what moved and where to. The wizard writes the servo mixer and the servo directions. Covers flying wings, conventional tails, V-tails and models without rudder, with up to 4 aileron segments per wing, flaps, butterfly, camber, snap flaps, flaperons, spoilers, landing gear, retractable motor and gimbal.
+- **Tied to your flight controller:** what the Servo Wizard remembers about an aircraft, including the backup of an unfinished run, belongs to the unique chip ID of that one flight controller. Two models with the same type of board do not get mixed up. This does not cover a `diff all` or backup file: that one you can still load onto any board, so check that it is the right one.
 - **Throws Wizard** (Mixer tab): endpoints and neutral position of every control surface with sliders, left and right separately, while the 3D model shows the surface.
 - **VTOL presets** (Mixer tab), set up with the Servo Wizard: tilt rotors with 3 and 4 motors, tail sitters with 2, 3 and 4 motors, X-wing, and a quadplane with a pusher. Both mixer profiles are written together. **Tail sitters are experimental.**
 - **VTOL switch** (Modes tab): airplane, hover and position hold on one 3-position switch.
