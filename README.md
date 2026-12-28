@@ -31,7 +31,7 @@ It is a complete Configurator with matching firmware for 295 flight controller t
 
 INAV can do almost everything. Getting there means thinking the way the flight controller does: channels, mixer rules, outputs, weights, logic conditions. Most of us think in airplanes. So I turned it around: **the Configurator follows the way you build a model**, and the numbers are its job.
 
-**1. You are still building: a servo tester.**
+**1. Build phase: servo tester included.**
 The first thing you need on the bench is not a mixer. You want to center the servos, fit the horns, make the linkages and see how far a surface can travel. That is what a servo tester is for. Now a flight controller does it, before anything is configured.
 
 It can be **any flight controller** with a firmware file in this build. It does not have to be the one that goes into the model, and it does not have to be installed anywhere. Put it on the bench and connect only what you are working on:
