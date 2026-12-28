@@ -53,6 +53,8 @@ After that you set the throws with sliders, on the same picture.
 **3. The radio: put the functions where your fingers are.**
 You see a drawing of your transmitter, click a switch and choose what each position does. The Configurator writes the modes to the flight controller and creates the matching model for the radio. You do not have to build mixes, channels and outputs in the radio yourself.
 
+**Where the idea came from:** the INAV Fixed Wing Group had its OpenTX models, developed by Darren and Marc. They made it easy to get up in the air, and they made tuning in flight possible. I wanted to bring them back to the front, translate them to EdgeTX and make them user-friendly. That was the spark for the Radio Wizard. The preset "Maiden & Tuning" is there for exactly that: first flight and in-flight tuning.
+
 - **EdgeTX:** every handheld transmitter with two gimbals in the EdgeTX source code (version 2.12), except those with only four switches
 - **Ethos (beta):** FrSky Tandem, Twin X Lite and X14, KAVAN V15 and V20, Turnigy T14, in all their variants
 - **Your own radio:** add it from its `radio.yml`, or place the switches yourself
@@ -88,7 +90,7 @@ Everything here is work in progress.
 
 ### Radio and modes
 
-- **Radio Wizard** (Modes tab): click a switch in the drawing of your radio and choose what each position does, or start from a preset. It writes the modes to the flight controller and creates the matching model file for the radio. 46 EdgeTX entries, 27 Ethos variants (beta) and your own radios. I have tested it on four real transmitters: FrSky Horus X10, FrSky Taranis X9 Lite, RadioMaster GX12 and RadioMaster Pocket. **Check every switch in the Modes tab with the propellers off before you fly.**
+- **Radio Wizard** (Modes tab): click a switch in the drawing of your radio and choose what each position does, or start from a preset. It writes the modes to the flight controller and creates the matching model file for the radio. 46 EdgeTX entries, 27 Ethos variants (beta) and your own radios. I have tested it on four real transmitters: FrSky Horus X10, FrSky Taranis X9 Lite, RadioMaster GX12 and RadioMaster Pocket. **If you use voice output:** not all new modes and functions have an announcement yet. I am working on it. **Check every switch in the Modes tab with the propellers off before you fly.**
 - **Glider modes** (Modes tab): camber (speed, neutral, thermal) and butterfly, once the Servo Wizard has set up the flaps.
 
 ### Servo tester
