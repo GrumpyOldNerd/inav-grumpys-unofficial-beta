@@ -25,7 +25,7 @@ It is a complete Configurator with matching firmware for 295 flight controller t
 
 **Which INAV is inside:** the firmware contains INAV 10.0 RC2 plus the INAV development state of 26 December 2026, the Configurator the state of 27 December 2026. **The final INAV 10.0 can be different** and can have bug fixes that are missing here.
 
-**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**
+**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.1, see the [changelog](#changelog)
 
 ## Why I made this
 
@@ -109,7 +109,7 @@ Everything here is work in progress.
 ### Firmware
 
 - **More servo mixer rules** per mixer profile: 72 on H7 boards, 42 on all others, instead of 36.
-- **Servo autotrim** also trims ailerons and elevons with differential.
+- **Servo autotrim** also trims ailerons and elevons with differential, and moves the endpoints together with the neutral point, so the throws stay the same. Leave some mechanical travel beyond the endpoints.
 - **Arming is blocked** when a DShot motor output gets no DMA and its motor would stay silent.
 - **Motor sequence in the firmware** for "Reorder motors": the flight controller itself stops the motor when the connection is lost. Based on the open INAV pull request 12247 by error414.
 
@@ -127,6 +127,8 @@ Everything here is work in progress.
 1. **Back up first:** connect with your current Configurator, enter `diff all` in the CLI and save the text. Note the motor direction and the tables of the Mixer tab.
 2. **Install** the file for your system from the [download page](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases). The files are not signed, so Windows and macOS show a warning.
 3. **Flash:** Firmware Flasher, choose your board, "Load Firmware", switch on **Full chip erase**, "Flash Firmware". The firmware comes with the Configurator, no internet needed.
+   - **No DFU device on an F4 board?** A GPS or receiver on UART1 or UART3 can block the boot loader while it has power. Unplug it for flashing.
+   - **Linux:** if the board does not show up in the port list, your user is missing in the group `dialout`: `sudo usermod -aG dialout $USER`, then log out and in again.
 4. **Set up** as usual and compare the Mixer tab with your notes. **Switch on blackbox logging**, on the SD card or the flash of the board.
 5. **Before the first flight, propellers off:** every surface in MANUAL and in a stabilised mode, motor order and direction, arming, failsafe. Then a range check.
 6. **First flight** high enough, in the mode you know best, one new thing at a time.
@@ -134,7 +136,42 @@ Everything here is work in progress.
 
 The complete instructions are in `README-TESTERS.txt` in every download.
 
-**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta" in the CLI (`version`) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
+**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.1" in the CLI (`version`) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
+
+## Changelog
+
+### Beta 1.1, 28 December 2026
+
+I set up a real model with Beta 1.0 on the bench. This is what I found and changed. **Please flash the firmware again as well**, the servo autotrim is new.
+
+**Servo Wizard**
+- PWM output can be switched on in the wizard. Before, it stopped and sent you to the Outputs tab. For a VTOL you still use the Outputs tab.
+- The check at the end moves every surface by the full travel you chose on the safety page (100, 175 or 250 µs), whatever its mixer weight. On a flying wing it was only half of that and hard to see. Each check starts from neutral. Spoilers, gear and free channels move by their share, because of their end stops.
+- A warning appears when MANUAL is not active although the wizard needs it.
+
+**Throws Wizard**
+- A new neutral point stays where you set it after you lock it. Before, the surface went back to the old one until you saved.
+- The page tells you when something is not saved yet. If you leave without saving, the old values come back.
+
+**Radio Wizard**
+- The model name is filled in for you: craft name, with MT in front for "Maiden & Tuning" and FN for "Flight & Navigation". You can change it.
+- With permanent launch mode or continuous servo trim, the presets no longer use a switch position for NAV LAUNCH or SERVO AUTOTRIM. The flight controller does not offer these modes then.
+
+**Firmware: servo autotrim**
+- The endpoints move together with the neutral point. Before, trimming made the throws uneven, and they changed again after a reboot.
+- The AUTOTRIM mode ignores flaps, camber and other inputs that are not stabilized. It does not trim at all if a neutral point would leave 1300 to 1700 µs.
+- **Did you fly with autotrim before?** Set the endpoints once more, uneven throws from older versions stay as they are.
+
+**Other**
+- Linux: the port list no longer shows 26 ports that do not exist.
+- Version 1.1 is shown in the Configurator and in the CLI (`version`).
+- New hints for flashing: GPS or receiver blocking the boot loader, serial port rights on Linux.
+
+INAV itself is the same state as in Beta 1.0.
+
+### Beta 1.0, 28 December 2026
+
+First public version.
 
 ## Source code and license
 
