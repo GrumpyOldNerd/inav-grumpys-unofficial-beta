@@ -32,7 +32,7 @@ It is a complete Configurator with matching firmware for 295 flight controller t
 INAV can do almost everything. Getting there means thinking the way the flight controller does: channels, mixer rules, outputs, weights, logic conditions. Most of us think in airplanes. So I turned it around: **the Configurator follows the way you build a model**, and the numbers are its job.
 
 **1. Build phase: servo tester included.**
-The first thing you need on the bench is not a mixer. You want to center the servos, fit the horns, make the linkages and see how far a surface can travel. That is what a servo tester is for. Now a flight controller does it, before anything is configured.
+The first thing you need on the bench is not a mixer. You want to center the servos, fit the horns, make the linkages and see how far a surface can travel. That is what a servo tester is for. They cost money and not everybody has one, but everybody who builds a model for INAV has a flight controller. Now it does the job, before anything is configured.
 
 It can be **any flight controller** with a firmware file in this build. It does not have to be the one that goes into the model, and it does not have to be installed anywhere. Put it on the bench and connect only what you are working on:
 
@@ -50,12 +50,16 @@ You describe your airplane. Then one servo moves at a time, and you click on a 3
 - V-tails, flying wings, differential thrust
 - VTOL models, with both mixer profiles and the transition
 
-After that you set the throws with sliders, on the same picture.
+At the end you go through every function and compare. Roll stick right: the right aileron goes up, the left one down. A reversed aileron shows up on the bench and not at takeoff.
+
+After that you set the throws with sliders, on the same picture: up, neutral and down for every surface, as the manual of your model says. That also helps to close spoilers properly.
 
 **3. The radio: put the functions where your fingers are.**
 You see a drawing of your transmitter, click a switch and choose what each position does. The Configurator writes the modes to the flight controller and creates the matching model for the radio. You do not have to build mixes, channels and outputs in the radio yourself.
 
 **Where the idea came from:** the INAV Fixed Wing Group had its OpenTX models, developed by Darren and Marc. They made it easy to get up in the air, and they made tuning in flight possible. I wanted to bring them back to the front, translate them to EdgeTX and make them user-friendly. That was the spark for the Radio Wizard. The preset "Maiden & Tuning" is there for exactly that: first flight and in-flight tuning. The presets set up the OSD for it as well: layouts ALT 1 to 3 for minimal, navigation and tuning. So choose your **video system** in the wizard too, because the size of the OSD depends on it. Layouts you have already set up stay as they are.
+
+The second preset, "Flight & Navigation", is for the time after tuning and keeps the switches uncluttered. So far the two presets are there for seven radios: FrSky Horus X10, RadioMaster TX16S Mark III, TX15, Boxer, Pocket and GX12, and Jumper T15. On all others you assign the switches yourself.
 
 - **EdgeTX:** every handheld transmitter with two gimbals in the EdgeTX source code (version 2.12), except those with only four switches
 - **Ethos (beta):** FrSky Tandem, Twin X Lite and X14, KAVAN V15 and V20, Turnigy T14, in all their variants
@@ -73,6 +77,8 @@ The focus is on one thing: **user-friendliness**. If you got stuck somewhere, th
 - **The setup:** flight controller, mixer preset, `diff all` from the CLI
 - **The flight: a blackbox log**, the most important part, and what you noticed (oscillation, sluggish, drops a wing, wrong surface, transition)
 - **What you changed:** your PID, FF and rates, if you tuned them
+
+What I want to do with it: check the mixer weights, and work out a basic PID tune for every preset that takes the all-up weight and the wingspan into account.
 
 **Before you post a file:** `diff all` and blackbox logs can contain your home position (GPS coordinates, safehomes, missions). Remove what you do not want to be public. GitHub takes attachments up to 25 MB, zip your logs.
 
@@ -92,7 +98,7 @@ Everything here is work in progress.
 
 ### Radio and modes
 
-- **Radio Wizard** (Modes tab): click a switch in the drawing of your radio and choose what each position does, or start from a preset. It writes the modes to the flight controller and creates the matching model file for the radio. 46 EdgeTX entries, 27 Ethos variants (beta) and your own radios. I have tested it on four real transmitters: FrSky Horus X10, FrSky Taranis X9 Lite, RadioMaster GX12 and RadioMaster Pocket. **If you use voice output:** not all new modes and functions have an announcement yet. I am working on it. **Check every switch in the Modes tab with the propellers off before you fly.**
+- **Radio Wizard** (Modes tab): click a switch in the drawing of your radio and choose what each position does, or start from a preset (seven radios so far). It writes the modes to the flight controller and creates the matching model file for the radio. 46 EdgeTX entries, 27 Ethos variants (beta) and your own radios. I have tested it on four real transmitters: FrSky Horus X10, FrSky Taranis X9 Lite, RadioMaster GX12 and RadioMaster Pocket. **If you use voice output:** not all new modes and functions have an announcement yet. I am working on it. **Check every switch in the Modes tab with the propellers off before you fly.**
 - **Glider modes** (Modes tab): camber (speed, neutral, thermal) and butterfly, once the Servo Wizard has set up the flaps.
 
 ### Servo tester
