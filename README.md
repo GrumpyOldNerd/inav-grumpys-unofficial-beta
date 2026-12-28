@@ -19,6 +19,8 @@
 
 **This is not an official INAV release and not supported by the INAV project.** Please do not report problems with it to the INAV developers, report them [here](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/issues).
 
+**Where I would like this to go:** my goal is to make these features good enough to meet the quality standards of the INAV developers, so that they could become part of INAV one day. This build is an offer and a way to test, nothing more. If the features prove themselves, maybe they get merged. If not, that is fine too. The decision is entirely up to the INAV developers, so please do not use this build to push them.
+
 It is a complete Configurator with matching firmware for 295 flight controller targets inside. It installs next to an official INAV Configurator and keeps its own settings.
 
 **Which INAV is inside:** the firmware contains INAV 10.0 RC2 plus the INAV development state of 26 December 2026, the Configurator the state of 27 December 2026. **The final INAV 10.0 can be different** and can have bug fixes that are missing here.
