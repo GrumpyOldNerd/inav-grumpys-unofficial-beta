@@ -4,7 +4,7 @@
 > ## WARNING: TEST BUILD
 > **No warranty of any kind, crashes included. You flash it and you fly it at your own risk.**
 >
-> - **Mixer weights:** we do not know whether the weights are right for every mixer preset. This applies above all to **VTOL**.
+> - **Mixer weights:** we do not know whether the weights are right for every single mixer preset. This applies above all to **VTOL**. We need your help to figure this out.
 > - **PID and FF:** we do not know whether the stock PID and FF values fit every mixer preset. This applies above all to **larger wingspans**.
 >
 > This is a simple test build. It exists to collect experience.
