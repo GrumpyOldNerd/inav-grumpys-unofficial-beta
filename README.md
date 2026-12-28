@@ -53,7 +53,7 @@ After that you set the throws with sliders, on the same picture.
 **3. The radio: put the functions where your fingers are.**
 You see a drawing of your transmitter, click a switch and choose what each position does. The Configurator writes the modes to the flight controller and creates the matching model for the radio. You do not have to build mixes, channels and outputs in the radio yourself.
 
-**Where the idea came from:** the INAV Fixed Wing Group had its OpenTX models, developed by Darren and Marc. They made it easy to get up in the air, and they made tuning in flight possible. I wanted to bring them back to the front, translate them to EdgeTX and make them user-friendly. That was the spark for the Radio Wizard. The preset "Maiden & Tuning" is there for exactly that: first flight and in-flight tuning.
+**Where the idea came from:** the INAV Fixed Wing Group had its OpenTX models, developed by Darren and Marc. They made it easy to get up in the air, and they made tuning in flight possible. I wanted to bring them back to the front, translate them to EdgeTX and make them user-friendly. That was the spark for the Radio Wizard. The preset "Maiden & Tuning" is there for exactly that: first flight and in-flight tuning. The presets set up the OSD for it as well: layouts ALT 1 to 3 for minimal, navigation and tuning. So choose your **video system** in the wizard too, because the size of the OSD depends on it. Layouts you have already set up stay as they are.
 
 - **EdgeTX:** every handheld transmitter with two gimbals in the EdgeTX source code (version 2.12), except those with only four switches
 - **Ethos (beta):** FrSky Tandem, Twin X Lite and X14, KAVAN V15 and V20, Turnigy T14, in all their variants
