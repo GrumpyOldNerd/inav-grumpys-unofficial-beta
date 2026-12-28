@@ -1,0 +1,114 @@
+# INAV Configurator: Grumpy's Unofficial Beta
+
+> [!CAUTION]
+> ## WARNING: TEST BUILD
+> **No warranty of any kind, crashes included. You flash it and you fly it at your own risk.**
+>
+> - **Mixer weights:** we do not know whether the weights are right for every mixer preset. This applies above all to **VTOL**.
+> - **PID and FF:** we do not know whether the stock PID and FF values fit every mixer preset. This applies above all to **larger wingspans**.
+> - **Not flown yet:** everything here was tested in simulation and by unit tests. We have not flown this version, and at the time of the release we had not flashed it to a real board either.
+>
+> This is a simple test build. It exists to collect experience.
+
+**This is not an official INAV release and not supported by the INAV project.** Please do not report problems with it to the INAV developers, report them [here](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/issues).
+
+It is a complete Configurator with matching firmware for 295 flight controller targets inside. It installs next to an official INAV Configurator and keeps its own settings.
+
+**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**
+
+## Why we made this
+
+INAV can do almost everything. Getting there means thinking the way the flight controller does: channels, mixer rules, outputs, weights, logic conditions. Most of us think in airplanes. So we turned it around: **the Configurator follows the way you build a model**, and the numbers are its job.
+
+**1. You are still building: a servo tester.**
+The first thing you need on the bench is not a mixer. You want to center the servos, fit the horns, make the linkages and see how far a surface can travel. That is what a servo tester is for. Now the flight controller you are going to install anyway does it, before anything is configured. You need no extra device.
+
+**2. The model is built: set it up by looking at it.**
+You describe your airplane. Then one servo moves at a time, and you click on a 3D model which surface moved and in which direction. You do not need to know which channel or output it is on, or whether it is reversed. The wizard works that out and writes the complete mixer. This is most useful where mixing by hand gets hard:
+
+- large models with several ailerons and flaps per wing
+- gliders with camber and butterfly
+- V-tails, flying wings, differential thrust
+- VTOL models, with both mixer profiles and the transition
+
+After that you set the throws with sliders, on the same picture.
+
+**3. The radio: put the functions where your fingers are.**
+You see a drawing of your transmitter and drag the functions onto the switches. The Configurator writes the modes to the flight controller and creates the matching model for the radio. You do not have to build mixes, channels and outputs in the radio yourself.
+
+- **EdgeTX:** every handheld transmitter with two gimbals in the EdgeTX source code (version 2.12), except those with only four switches
+- **Ethos (beta):** FrSky Tandem, Twin X Lite and X14, KAVAN V15 and V20, Turnigy T14, in all their variants
+- **Your own radio:** add it from its `radio.yml`, or place the switches yourself
+
+**4. The many small things** in between: clearer messages, backups that are complete, and errors that are shown instead of swallowed.
+
+The focus is on one thing: **user-friendliness**. If you got stuck somewhere, that is a bug report too. Please send it.
+
+## Please send us your data
+
+We ask everyone who downloads this build to tell us how it went, good or bad. Only then can we adjust the presets. [Open a report](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/issues/new/choose) with:
+
+- **The aircraft:** type, wingspan, weight, motors and propellers, number of servos, airspeed sensor yes or no
+- **The setup:** flight controller, mixer preset, `diff all` from the CLI
+- **The flight:** a blackbox log, and what you noticed (oscillation, sluggish, drops a wing, wrong surface, transition)
+- **What you changed:** your PID, FF and rates, if you tuned them
+
+**Before you post a file:** `diff all` and blackbox logs can contain your home position (GPS coordinates, safehomes, missions). Remove what you do not want to be public. GitHub takes attachments up to 25 MB, zip your logs.
+
+## Features
+
+Everything here is work in progress.
+
+### Setting up an aircraft
+
+- **Servo Wizard** (Mixer tab): describe your airplane, then each servo moves once and you click on a 3D model what moved and where to. The wizard writes the servo mixer and the servo directions. Covers flying wings, conventional tails, V-tails and models without rudder, with up to 4 aileron segments per wing, flaps, butterfly, camber, snap flaps, flaperons, spoilers, landing gear, retractable motor and gimbal.
+- **Throws Wizard** (Mixer tab): endpoints and neutral position of every control surface with sliders, left and right separately, while the 3D model shows the surface.
+- **VTOL presets** (Mixer tab), set up with the Servo Wizard: tilt rotors with 3 and 4 motors, tail sitters with 2, 3 and 4 motors, X-wing, and a quadplane with a pusher. Both mixer profiles are written together. **Tail sitters are experimental.**
+- **VTOL switch** (Modes tab): airplane, hover and position hold on one 3-position switch.
+- **Reorder motors** (Outputs tab): one motor twitches, you click where it sits on the frame, followed by a check of the direction of rotation. Known from Betaflight. Also for coaxial frames and VTOL.
+- **3D preview** of your aircraft in the Mixer, Status and Alignment views, with your motor and servo numbers.
+- **Craft name** is asked for at the first start and shown in the header.
+
+### Radio and modes
+
+- **Radio Wizard** (Modes tab): drag the functions onto the switches in a drawing of your radio, or start from a preset. It writes the modes to the flight controller and creates the matching model file for the radio. 46 EdgeTX entries, 27 Ethos variants (beta) and your own radios. So far we have tried it on one real transmitter, a FrSky Horus X10. **Check every switch in the Modes tab with the propellers off before you fly.**
+- **Glider modes** (Modes tab): camber (speed, neutral, thermal) and butterfly, once the Servo Wizard has set up the flaps.
+
+### Servo tester
+
+- **Servo Tester** (button next to Connect): the flight controller becomes a servo tester, to center servos and set up linkages before anything is configured. One slider per output, PWM and S.Bus. **Propellers off and ESCs unplugged.** Without a configured mixer it cannot know which output has an ESC.
+
+### Firmware
+
+- **More servo mixer rules** per mixer profile: 72 on H7 boards, 42 on all others, instead of 36.
+- **Servo autotrim** also trims ailerons and elevons with differential.
+- **Arming is blocked** when a DShot motor output gets no DMA and its motor would stay silent.
+- **Motor sequence in the firmware** for "Reorder motors": the flight controller itself stops the motor when the connection is lost. Based on the open INAV pull request 12247 by error414.
+
+### Fixes in the Configurator
+
+- A setting the flight controller refuses is reported instead of shown as saved.
+- The automatic backup before flashing is complete, and you are asked when it failed.
+- The connection stays up while the window is minimized or hidden.
+- Port detection no longer stops working with "Manual Selection".
+- Hex and Octo Flat: the click targets of the Mixer Wizard sit on the right arm.
+- Logic conditions can no longer be saved to the wrong slot after a lost reply or from the JavaScript Programming tab.
+
+## Install and flash
+
+1. **Back up first:** connect with your current Configurator, enter `diff all` in the CLI and save the text. Note the motor direction and the tables of the Mixer tab.
+2. **Install** the file for your system from the [download page](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases). The files are not signed, so Windows and macOS show a warning.
+3. **Flash:** Firmware Flasher, choose your board, "Load Firmware", switch on **Full chip erase**, "Flash Firmware". The firmware comes with the Configurator, no internet needed.
+4. **Set up** as usual and compare the Mixer tab with your notes.
+5. **Before the first flight, propellers off:** every surface in MANUAL and in a stabilised mode, motor order and direction, arming, failsafe. Then a range check.
+6. **First flight** high enough, in the mode you know best, one new thing at a time.
+
+The complete instructions are in `README-TESTERS.txt` in every download.
+
+**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta" in the CLI (`version`) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
+
+## Source code and license
+
+GPL v3, like INAV itself. Every release contains the complete changes against the INAV sources as patch files, with build instructions.
+
+INAV is made by the [INAV project](https://github.com/iNavFlight) and its contributors. This beta would not exist without their work.

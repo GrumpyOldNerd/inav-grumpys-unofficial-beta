@@ -1,0 +1,67 @@
+name: Flight or setup report
+description: Tell us how the beta worked on your aircraft, good or bad
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Your data decides which presets we adjust.
+        **Please check your files before you post them:** `diff all` and blackbox logs can contain your home position (GPS coordinates, safehomes, missions).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Aircraft
+      options: [Airplane, Flying wing, Glider, VTOL tilt rotor, VTOL tail sitter, VTOL quadplane, Multirotor, Other]
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Wingspan or frame size, and weight
+      placeholder: 1800 mm, 1400 g
+    validations:
+      required: true
+  - type: input
+    id: power
+    attributes:
+      label: Motors, propellers, battery
+      placeholder: 1x 2216 900 kV, 10x6, 4S
+  - type: input
+    id: fc
+    attributes:
+      label: Flight controller and name of the hex file
+      placeholder: MATEKH743
+    validations:
+      required: true
+  - type: input
+    id: preset
+    attributes:
+      label: Mixer preset
+      placeholder: Airplane V-tail
+    validations:
+      required: true
+  - type: dropdown
+    id: airspeed
+    attributes:
+      label: Airspeed sensor
+      options: ["No", "Yes", Virtual]
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you do, and how did it go?
+      description: What you expected, what happened, in which flight mode. Good results help too.
+    validations:
+      required: true
+  - type: textarea
+    id: tuning
+    attributes:
+      label: PID, FF, rates or mixer weights you changed
+  - type: textarea
+    id: diff
+    attributes:
+      label: "diff all"
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Blackbox log, screenshots, video
+      description: Drop the files here. GitHub takes up to 25 MB per file, please zip logs.
