@@ -253,4 +253,9 @@ First public version.
 
 GPL v3, like INAV itself. Every release contains the complete changes against the INAV sources as patch files, with build instructions.
 
+To read the code of Beta 1.4 in your browser:
+
+- [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.4) ([all changes against INAV](https://github.com/GrumpyOldNerd/inav-configurator/commit/c3fb368c))
+- [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.4) ([all changes against INAV](https://github.com/GrumpyOldNerd/inav/commit/397922906))
+
 INAV is made by the [INAV project](https://github.com/iNavFlight) and its contributors. This beta would not exist without their work.
