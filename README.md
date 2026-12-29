@@ -25,7 +25,7 @@ It is a complete Configurator with matching firmware for 295 flight controller t
 
 **Which INAV is inside:** the firmware contains INAV 10.0 RC2 plus the INAV development state of 26 December 2026, the Configurator the state of 27 December 2026. **The final INAV 10.0 can be different** and can have bug fixes that are missing here.
 
-**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.3, see the [changelog](#changelog)
+**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.4, see the [changelog](#changelog)
 
 ## Watch it first
 
@@ -94,7 +94,7 @@ Everything here is work in progress.
 
 ### Setting up an aircraft
 
-- **Servo Wizard** (Mixer tab): describe your airplane, then each servo moves once and you click on a 3D model what moved and where to. The wizard writes the servo mixer and the servo directions. Covers flying wings, conventional tails, V-tails and models without rudder, with up to 4 aileron segments per wing, flaps, butterfly, camber, snap flaps, flaperons, spoilers, landing gear, retractable motor and gimbal.
+- **Servo Wizard** (Mixer tab): describe your airplane, then each servo moves once and you click on a 3D model what moved and where to. The wizard writes the servo mixer and the servo directions. Covers flying wings, conventional tails, V-tails and models without rudder, with up to 4 aileron segments per wing, flaps, differential thrust with two or more motors, butterfly, camber, snap flaps, flaperons, spoilers, landing gear, retractable motor and gimbal.
 - **Tied to your flight controller:** what the Servo Wizard remembers about an aircraft, including the backup of an unfinished run, belongs to the unique chip ID of that one flight controller. Two models with the same type of board do not get mixed up. This does not cover a `diff all` or backup file: that one you can still load onto any board, so check that it is the right one.
 - **Throws Wizard** (Mixer tab): endpoints and neutral position of every control surface with sliders, left and right separately, while the 3D model shows the surface.
 - **VTOL presets** (Mixer tab), set up with the Servo Wizard: tilt rotors with 3 and 4 motors, tail sitters with 2, 3 and 4 motors, X-wing, and a quadplane with a pusher. Both mixer profiles are written together. **Tail sitters are experimental.**
@@ -105,7 +105,7 @@ Everything here is work in progress.
 
 ### Radio and modes
 
-- **Radio Wizard** (Modes tab): click a switch in the drawing of your radio and choose what each position does, or start from a preset (seven radios so far). It writes the modes to the flight controller and creates the matching model file for the radio. 46 EdgeTX entries, 27 Ethos variants (beta) and your own radios. I have tested it on four real transmitters: FrSky Horus X10, FrSky Taranis X9 Lite, RadioMaster GX12 and RadioMaster Pocket. **If you use voice output:** not all new modes and functions have an announcement yet. I am working on it. **Check every switch in the Modes tab with the propellers off before you fly.**
+- **Radio Wizard** (Modes tab): click a switch in the drawing of your radio and choose what each position does, or start from a preset (seven radios so far). It writes the modes to the flight controller and creates the matching model file for the radio. 47 EdgeTX entries, 27 Ethos variants (beta) and your own radios. I have tested it on four real transmitters: FrSky Horus X10, FrSky Taranis X9 Lite, RadioMaster GX12 and RadioMaster Pocket. **If you use voice output:** not all new modes and functions have an announcement yet. I am working on it. **Check every switch in the Modes tab with the propellers off before you fly.**
 - **Glider modes** (Modes tab): camber (speed, neutral, thermal) and butterfly, once the Servo Wizard has set up the flaps.
 
 ### Servo tester
@@ -142,9 +142,59 @@ Everything here is work in progress.
 
 The complete instructions are in `README-TESTERS.txt` in every download.
 
-**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.1" in the CLI (`version`; Beta 1.2 and 1.3 bring the same firmware) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
+**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.1" in the CLI (`version`; Beta 1.2, 1.3 and 1.4 bring the same firmware) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
 
 ## Changelog
+
+### Beta 1.4, 29 December 2026
+
+**Only the Configurator is new. If you have flashed Beta 1.1, 1.2 or 1.3, you do not need to flash again:** the firmware is the same, `version` in the CLI still says "Beta 1.1". Coming from Beta 1.0, please flash.
+
+#### EdgeTX radios set up with the Radio Wizard: please write the model again
+
+**The arm lock of the models written by Beta 1.3 and the versions before it has two errors.** The arm lock is the part on the radio that only lets you arm with the throttle down.
+
+- **If the radio restarts itself in flight, the lock was lost and the model disarmed, so the motor stops.** In 1.4 it stays armed, on radios that keep their memory during such a restart. RadioMaster Pocket, Zorro and TX12 MK2 and FrSky X7 do not, there nothing changes. On every radio it needs the throttle to have been above 10 % once in this flight, so a pure glider flight is not covered.
+- **After a very short flick of the ARM switch or the throttle, the model could arm with the throttle up, or refuse to arm.** Both are gone in 1.4.
+
+Updating the Configurator does not change the model on your radio: write it again with the Radio Wizard. **I have checked this only in a simulation of the EdgeTX logic, not on a real radio.** After you disarm, you can arm again for 5 seconds even with the throttle up, also right after landing. Take the propellers off and try arming, disarming and throttle first. "Reset session" on the radio clears the lock and disarms, so do not use it in flight.
+
+#### VTOL with tilt rotors and rear motors: please set it up again
+
+**Beta 1.3 and the versions before it have an error in the transition from airplane back to hover.** It is in the presets "VTOL tilt rotor, 3 motors (1 rear)" and "VTOL tilt rotor, 4 motors (2 rear)". The rear motors went to full lift about 5 seconds before the front motors had tilted up. That can push the nose down.
+
+In 1.4 the rear motors speed up in step with the front motors tilting up. **Updating the Configurator does not change what is saved on your flight controller:** run the Servo Wizard again and apply it.
+
+- **I have checked the new transition only in the simulator, by measuring the outputs.** Check it on the bench without propellers, then try it high up and with room to land as an airplane.
+- If you lose the radio link in the middle of the transition, the front motors can still be tilted for up to 1.6 seconds while the rear motors are off (simulator).
+- If you had set your own transition time, it stays as it is.
+- **Give the VTOL switch a channel of its own.** The Radio Wizard does not warn you yet if another switch, for example the one for RTH, uses the same channel. That switch would then also change to hover in flight. This is the same in Beta 1.3.
+- Flight controllers with 512 KB flash do not have the settings for this. The wizard tells you and asks before it writes anything.
+
+#### Servo Wizard and Throws Wizard
+
+- The mixer presets now say "single engine" or "two engines or more". Before, it was easy to miss that a twin needs a different preset.
+- With two or more motors there is a slider for differential thrust, 0 to 100 %.
+- "Saving settings" stays on screen until the flight controller reboots.
+- Throws Wizard: a button for each value moves the servo there and frees its slider.
+- Check page: "correct" can only be switched on once the servos really stand where the check moves them.
+- If the connection is lost while the wizard puts your old setup back, it offers to finish that when you connect again.
+
+#### Modes & Radio Wizard
+
+- ARM can be on a pot, a slider or a 6-position switch. The wizard warns you: these do not let you disarm quickly.
+- The switch table of a Custom model showed "-" everywhere although the modes were set. Fixed.
+- A switch can have its own channel without a mode, for example for a servo rule.
+- RadioMaster TX15 with the kit for 3-position switches is in the list.
+- On a VTOL, the window of a 3-position switch tells you how to use it for the VTOL switch of the Modes tab.
+- The voice output is now a list: none, English or Spanish. With a preset on an EdgeTX radio, the announcements the model plays are copied to the radio together with it. The voices come from the EdgeTX sound pack.
+- The wizard tells you after writing that "Reset session" on the radio disarms.
+
+#### Other
+
+- Programming tab: it stopped at "Waiting for data ..." when "Activate RTH" or "Activate Landing" was set. Now it shows both.
+
+Thank you to everybody who wrote to me about 1.3. Several points in this list come from you.
 
 ### Beta 1.3, 29 December 2026
 
