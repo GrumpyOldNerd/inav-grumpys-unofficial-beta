@@ -25,9 +25,9 @@ It is a complete Configurator with matching firmware for 295 flight controller t
 
 **Which INAV is inside:** the firmware contains INAV 10.0 RC2 plus the INAV development state of 26 December 2026, the Configurator the state of 27 December 2026. **The final INAV 10.0 can be different** and can have bug fixes that are missing here.
 
-**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.4, see the [changelog](#changelog)
+**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.4.1, see the [changelog](#changelog)
 
-**Source code** (GPL v3): [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.4) and [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.4), see [license and all changes](#source-code-and-license)
+**Source code** (GPL v3): [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.4.1) and [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.4.1), see [license and all changes](#source-code-and-license)
 
 ## Watch it first
 
@@ -51,7 +51,7 @@ It can be **any flight controller** with a firmware file in this build. It does 
 So that old board in the drawer, an F411 Wing or an F722 nobody wants to fly any more, becomes your servo tester. Flash it once with full chip erase, plug in the servos from **S3** on, done. The servo tester **never drives S1 and S2**, because that is where the motors usually are. Servos need their own power from a battery or BEC, USB is usually not enough.
 
 **2. The model is built: set it up by looking at it.**
-You describe your airplane. Then one servo moves at a time, and you click on a 3D model which surface moved and in which direction. You do not need to know which channel or output it is on, or whether it is reversed. The wizard works that out and writes the complete mixer. This is most useful where mixing by hand gets hard:
+Select your airplane type. Then one servo moves at a time, and you click on a 3D model which surface moved and in which direction. You do not need to know which channel or output it is on, or whether it is reversed. The wizard works that out and writes the complete mixer. This is most useful where mixing by hand gets hard:
 
 - large models with several ailerons and flaps per wing
 - gliders with camber and butterfly
@@ -96,7 +96,7 @@ Everything here is work in progress.
 
 ### Setting up an aircraft
 
-- **Servo Wizard** (Mixer tab): describe your airplane, then each servo moves once and you click on a 3D model what moved and where to. The wizard writes the servo mixer and the servo directions. Covers flying wings, conventional tails, V-tails and models without rudder, with up to 4 aileron segments per wing, flaps, differential thrust with two or more motors, butterfly, camber, snap flaps, flaperons, spoilers, landing gear, retractable motor and gimbal.
+- **Servo Wizard** (Mixer tab): select your airplane type, then each servo moves once and you click on a 3D model what moved and where to. The wizard writes the servo mixer and the servo directions. Covers flying wings, conventional tails, V-tails and models without rudder, with up to 4 aileron segments per wing, flaps, differential thrust with two or more motors, butterfly, camber, snap flaps, flaperons, spoilers, landing gear, retractable motor and gimbal.
 - **Tied to your flight controller:** what the Servo Wizard remembers about an aircraft, including the backup of an unfinished run, belongs to the unique chip ID of that one flight controller. Two models with the same type of board do not get mixed up. This does not cover a `diff all` or backup file: that one you can still load onto any board, so check that it is the right one.
 - **Throws Wizard** (Mixer tab): endpoints and neutral position of every control surface with sliders, left and right separately, while the 3D model shows the surface.
 - **VTOL presets** (Mixer tab), set up with the Servo Wizard: tilt rotors with 3 and 4 motors, tail sitters with 2, 3 and 4 motors, X-wing, and a quadplane with a pusher. Both mixer profiles are written together. **Tail sitters are experimental.**
@@ -144,9 +144,13 @@ Everything here is work in progress.
 
 The complete instructions are in `README-TESTERS.txt` in every download.
 
-**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.1" in the CLI (`version`; Beta 1.2, 1.3 and 1.4 bring the same firmware) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
+**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.1" in the CLI (`version`; Beta 1.2 to 1.4.1 bring the same firmware) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
 
 ## Changelog
+
+### Beta 1.4.1, 30 December 2026
+
+Nothing changes in how the Configurator or the firmware works, if you have 1.4 you can keep it. New are the license texts in every download, GPL v3 for the program and the firmware and GPL v2 for the voices, and `README-TESTERS.txt` says where the source code is.
 
 ### Beta 1.4, 29 December 2026
 
@@ -255,9 +259,9 @@ First public version.
 
 GPL v3, like INAV itself. Every release contains the complete changes against the INAV sources as patch files, with build instructions.
 
-To read the code of Beta 1.4 in your browser:
+To read the code of Beta 1.4.1 in your browser:
 
-- [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.4) ([all changes against INAV](https://github.com/GrumpyOldNerd/inav-configurator/commit/c3fb368c))
-- [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.4) ([all changes against INAV](https://github.com/GrumpyOldNerd/inav/commit/397922906))
+- [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.4.1) ([all changes against INAV](https://github.com/GrumpyOldNerd/inav-configurator/commit/c4ff7e2f))
+- [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.4.1) ([all changes against INAV](https://github.com/GrumpyOldNerd/inav/commit/397922906))
 
 INAV is made by the [INAV project](https://github.com/iNavFlight) and its contributors. This beta would not exist without their work.
