@@ -27,6 +27,8 @@ It is a complete Configurator with matching firmware for 295 flight controller t
 
 **[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.4, see the [changelog](#changelog)
 
+**Source code** (GPL v3): [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.4) and [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.4), see [license and all changes](#source-code-and-license)
+
 ## Watch it first
 
 [![Video: INAV setup without the mixer headache](https://img.youtube.com/vi/fDtDe4TRv8Q/maxresdefault.jpg)](https://www.youtube.com/watch?v=fDtDe4TRv8Q)
