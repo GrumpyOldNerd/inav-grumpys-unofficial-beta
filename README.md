@@ -25,7 +25,7 @@ It is a complete Configurator with matching firmware for 295 flight controller t
 
 **Which INAV is inside:** the firmware contains INAV 10.0 RC2 plus the INAV development state of 26 December 2026, the Configurator the state of 27 December 2026. **The final INAV 10.0 can be different** and can have bug fixes that are missing here.
 
-**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.2, see the [changelog](#changelog)
+**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.3, see the [changelog](#changelog)
 
 ## Watch it first
 
@@ -142,9 +142,21 @@ Everything here is work in progress.
 
 The complete instructions are in `README-TESTERS.txt` in every download.
 
-**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.1" in the CLI (`version`; Beta 1.2 brings the same firmware) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
+**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.1" in the CLI (`version`; Beta 1.2 and 1.3 bring the same firmware) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
 
 ## Changelog
+
+### Beta 1.3, 29 December 2026
+
+Three fixes for the Servo Wizard. **Only the Configurator is new. If you have flashed Beta 1.1 or 1.2, you do not need to flash again:** the firmware is the same, `version` in the CLI still says "Beta 1.1". Coming from Beta 1.0, please flash.
+
+**Please check your model if one of these fits:**
+
+- **Two wing motors, and you corrected the motors in the same run:** if you named the motors, went back with "Identify again" and named them the other way round, the first answer was saved. Differential thrust then yaws the wrong way. Run the wizard again with 1.3. To check it on the bench, **without propellers**: arm, give some throttle and move the rudder stick to the right. The left motor has to speed up.
+- **"Identify again" on the motor page while the flight controller was armed:** the wizard refused, but forgot which servo is which. If you then went on after disarming, it saved a mixer without any servo rules, and no surface moved in the check. Now it keeps what you identified, and it never saves a mixer with missing surfaces.
+- **VTOL, second run of the wizard:** camber and butterfly positions from the Throws Wizard went back to the defaults. Now they stay. Set them once more if you ran the wizard again after the Throws Wizard.
+
+Also new: on a VTOL with tilting motors, the tilt servos are held in place again if you armed and disarmed during the motor step. Some missing German texts are in.
 
 ### Beta 1.2, 28 December 2026
 
