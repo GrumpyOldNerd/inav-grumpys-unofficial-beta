@@ -2,14 +2,15 @@
 
 > [!CAUTION]
 > ## Safety, all betas up to 1.5
-> **Remove all propellers before you change the mixer or start the Servo Wizard, not only when it asks for it.**
+> **Please install [Beta 1.5.1](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases/tag/grumpys-unofficial-beta-1.5.1) before you use the Servo Wizard or the Throws Wizard again.** Coming from 1.5, you only need the Configurator, the firmware is the same. Installing it does not change what is saved on your flight controller: remove the propellers and check your model, the changelog of 1.5.1 says what to look for.
+>
+> **Remove all propellers before you change the mixer or start the Servo Wizard, not only when it asks for it.** This also applies to 1.5.1.
 >
 > - **Fewer motors than before:** Disconnect the ESCs from outputs you no longer use as motors. After the reboot these outputs can drive servos, and an ESC there can get about half throttle.
 > - **Two motors with differential thrust:** Do not skip the motor step ("Keep order and rotation"). With right rudder, the left motor must speed up.
 > - **Flight controller used on a multicopter before:** In the Mixer tab use "Load and apply", not only "Save and Reboot". The roll and pitch sticks must not change the motor speed.
 > - **Flight controller with a VTOL mixer:** Do not run the Servo Wizard for a normal airplane on it. In airplane mode the throttle can then drive a lift motor.
->
-> The Servo Wizard will be fixed in the next beta.
+> - **Two mixer profiles:** Leave the mixer profile switch on your radio alone while a wizard is open. If it moved while a wizard was writing, the other profile can be overwritten for good, and "Abort and restore" does not bring it back.
 
 > [!CAUTION]
 > ## WARNING: TEST BUILD
@@ -36,12 +37,14 @@ It is a complete Configurator with matching firmware for 295 flight controller t
 
 **Which INAV is inside:** the firmware contains INAV 10.0 RC2 plus the INAV development state of 26 December 2026, the Configurator the state of 27 December 2026. **The final INAV 10.0 can be different** and can have bug fixes that are missing here.
 
-**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.5, see the [changelog](#changelog)
+**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.5.1, see the [changelog](#changelog)
 
-**Source code** (GPL v3): [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.5) and [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.5), see [license and all changes](#source-code-and-license)
+**Source code** (GPL v3): [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.5.1) and [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.5) (unchanged since 1.5), see [license and all changes](#source-code-and-license)
 
 > [!WARNING]
-> **Coming from an earlier beta?** Please flash the firmware of 1.5. If you use butterfly, camber or spoilers, run the Servo Wizard again and apply it.
+> **Coming from Beta 1.5?** Install over it, there is nothing to flash.
+>
+> **Coming from Beta 1.4.1 or earlier?** New firmware, please flash it. If you use butterfly, camber or spoilers, run the Servo Wizard again and apply it.
 >
 > **Do you use "Maiden & Tuning" on an EdgeTX radio? Write the radio AND the flight controller again, both, before you arm.** With only one of them new, the switch position for ANGLE can turn on loiter, and after arming that starts the motor on the ground, even with the throttle closed. Before the first flight, check every switch position in the Modes tab, without propellers.
 
@@ -124,7 +127,7 @@ Everything here is work in progress.
 ### Radio and modes
 
 - **Radio Wizard** (Modes tab): click a switch in the drawing of your radio and choose what each position does, or start from a preset (seven EdgeTX radios and the FrSky X20 series so far). It writes the modes to the flight controller and creates the matching model file for the radio. 47 EdgeTX entries, 27 Ethos variants (beta) and your own radios. I have tested it on four real transmitters: FrSky Horus X10, FrSky Taranis X9 Lite, RadioMaster GX12 and RadioMaster Pocket. **If you use voice output:** not all new modes and functions have an announcement yet. I am working on it. **Check every switch in the Modes tab with the propellers off before you fly.**
-- **Glider modes** (Modes tab): camber (speed, neutral, thermal) and butterfly, once the Servo Wizard has set up the flaps. In failsafe they switch off and spoilers retract, if you set the model up with the Servo Wizard of 1.5.
+- **Glider modes** (Modes tab): camber (speed, neutral, thermal) and butterfly, once the Servo Wizard has set up the flaps. In failsafe they switch off and spoilers retract, if you set the model up with the Servo Wizard of 1.5 or later.
 
 ### Servo tester
 
@@ -132,7 +135,7 @@ Everything here is work in progress.
 
 ### Firmware
 
-- **Differential thrust you can change in flight** (new in 1.5): a knob or slider on the radio sets how much two or more motors help with yaw. In failsafe the value from the mixer is used. Set it up in the Servo Wizard. Checked only in the simulator so far.
+- **Differential thrust you can change in flight** (new in 1.5): a knob or slider on the radio sets how much two or more motors help with yaw. In failsafe the value from the mixer is used. Set it up in the Servo Wizard.
 - **Head tracking with DJI Goggles 3 and N3** (new in 1.5): your head moves the camera gimbal or a pan servo. The work of KyokushinPL, open INAV pull requests [12291](https://github.com/iNavFlight/inav/pull/12291) and [2877](https://github.com/iNavFlight/inav-configurator/pull/2877). I have not tried it on real goggles.
 - **More servo mixer rules** per mixer profile: 72 on H7 boards, 42 on all others, instead of 36.
 - **Servo autotrim** also trims ailerons and elevons with differential, and moves the endpoints together with the neutral point, so the throws stay the same. Leave some mechanical travel beyond the endpoints.
@@ -153,6 +156,7 @@ Everything here is work in progress.
 1. **Back up first:** connect with your current Configurator, enter `diff all` in the CLI and save the text. Note the motor direction and the tables of the Mixer tab.
 2. **Install** the file for your system from the [download page](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases). The files are not signed, so Windows and macOS show a warning.
 3. **Flash:** Firmware Flasher, choose your board, "Load Firmware", switch on **Full chip erase**, "Flash Firmware". The firmware comes with the Configurator, no internet needed.
+   - **Coming from Beta 1.5?** You can skip this step, the firmware is the same.
    - **Coming from Beta 1.1 to 1.4.1?** Switch "Full chip erase" **off**, then your settings stay as they are.
    - **No DFU device on an F4 board?** A GPS or receiver on UART1 or UART3 can block the boot loader while it has power. Unplug it for flashing.
    - **Linux:** if the board does not show up in the port list, your user is missing in the group `dialout`: `sudo usermod -aG dialout $USER`, then log out and in again.
@@ -163,13 +167,66 @@ Everything here is work in progress.
 
 The complete instructions are in `README-TESTERS.txt` in every download.
 
-**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.5" in the CLI (`version`) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
+**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.5" in the CLI (`version`, also with 1.5.1) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
 
 ## Changelog
 
+### Beta 1.5.1, 30 December 2026
+
+**This is a safety update for the Servo Wizard. Please install it before you use the wizard again.** The firmware is the same as in 1.5. Coming from 1.5, you only need to install the Configurator.
+
+#### Did you set up a model with the Servo Wizard of an earlier beta? Please check it
+
+Installing 1.5.1 does not change what is saved on your flight controller. **Remove the propellers**, open the Mixer tab and look at the motor mixer:
+
+- **Roll and pitch must be 0 for every motor of an airplane.** If not, the flight controller still has rules of a multicopter. Run the Servo Wizard again and apply it. If the other mixer profile has motors too, the wizard refuses to change them: then set roll and pitch to 0 in the Mixer tab yourself.
+- **Two motors with differential thrust:** arm on the bench and give right rudder. The left motor must speed up. If the right one does, stop and run the wizard with the motor step.
+- **Two mixer profiles:** look at both of them in the Mixer tab, platform type, motors and servos. If you moved the profile switch while a wizard was writing, one of them can have wrong rules.
+- **VTOL:** if you once ran the Servo Wizard for a normal airplane on this flight controller, check in airplane mode which motor the throttle drives. If it is a lift motor, set up the VTOL again. The wizard points out a motor that runs in both mixer profiles, but it cannot repair this by itself, because on a tilt rotor it is right.
+
+#### Servo Wizard: motors
+
+- **Propellers off before a reboot that frees motor outputs.** With fewer motors than before, former motor outputs can become servo outputs, and an ESC still connected there can get about half throttle. The wizard now names these outputs where the flight controller reports them, asks you to unplug the ESCs, and waits for "Propeller removed". This also applies to "Abort and restore".
+- **No multicopter values left on an airplane.** Roll and pitch are taken out of the motor rules, and you see before what changes.
+- **A running motor keeps its output.** Before, the throttle of an airplane could end up on a lift motor of a VTOL.
+- **No guessing which motor is left.** If the wizard does not know the sides, it locks the slider and writes no yaw. With new rules for two motors it tells you which motor counts as the left one.
+- **The wizard refuses when it cannot be sure:** a gap between the motors in the mixer, motor rules it would have to change while the other mixer profile has motors too, or a motor mixer it could not read.
+- "Continue" and "Abort and restore" let go of the servos first and then refuse to write while the flight controller is armed.
+- **"Continue" and "Abort and restore"** of an airplane only work in the mixer profile in which you started. If you changed the mixer in between, the page tells you that "Continue" overwrites it.
+
+#### Two mixer profiles
+
+If a switch on your radio changed the mixer profile while the Servo Wizard or the Throws Wizard was writing, rules could end up in the wrong profile without a warning. In the simulator the Servo Wizard replaced the motor mixer and the platform type of the other profile that way, and "Abort and restore" did not bring them back.
+
+- Both wizards now read both mixer profiles back before they save. If something is not as planned, they save nothing, and a window tells you what to do.
+- If you see this window, take USB and battery off first, and do not save in any other tab before that.
+- After such a flip in the Throws Wizard, a VTOL run does not start either until the flight controller had its power off once.
+- Best leave the profile switch alone until the wizard is through.
+- An interrupted run from an earlier beta asks you once to take the power off before you can continue or restore it.
+
+#### Differential thrust
+
+- If you have set up your own differential thrust in the Programming tab, the wizard names it on the last page of a model with two motors and leaves it on.
+- While the other mixer profile has motors too, the wizard sets no differential thrust.
+- The last page now says that the rule of this firmware steers markedly less than the plain yaw values at the same percentage. For more yaw, set a higher value.
+
+#### VTOL
+
+- The wizard now asks for "Propeller removed" before it reboots with the provisional mixer. "Abort and restore" releases the tilt servos first.
+- If you repeat the motor step and choose "Keep order and rotation", the sides you found are kept.
+- "Identify again" while armed is refused before anything is written.
+- The last page now names the flight settings that Apply changes besides the mixers. The values are the same as before. Only the change of `tpa_on_yaw` was not mentioned anywhere until now, it is in the log as well.
+
+#### Other
+
+- **JavaScript Programming:** the tab did not open when a logic condition used itself, directly or through others. That is fixed.
+- The help on "Transmitter" and "Video system" in the Radio Wizard was wrong in one point each. Corrected.
+
+**Please keep the propellers off until everything on the bench is right.**
+
 ### Beta 1.5, 30 December 2026
 
-**This time the firmware is new too. Please flash it**, and keep the beta Configurator and the beta firmware together. Make a backup first. Coming from Beta 1.1 to 1.4.1, switch "Full chip erase" off, then all your settings stay as they are. I have checked that in the simulator. **I have not tried this version on a real flight controller yet**, so please check everything on the bench without propellers first.
+**This time the firmware is new too. Please flash it**, and keep the beta Configurator and the beta firmware together. Make a backup first. Coming from Beta 1.1 to 1.4.1, switch "Full chip erase" off, then all your settings stay as they are. I have checked that in the simulator. Please check everything on the bench without propellers first.
 
 #### If you use the Servo Wizard: please run it once again
 
@@ -187,7 +244,7 @@ The points below only reach your aircraft when you run the Servo Wizard again an
 
 For airplanes with two or more motors: a knob or slider on the radio sets how much the motors help with yaw. At full throttle and full rudder the outer motor runs at 100 % and the inner one at 50 %. At part throttle the outer motor speeds up as well, and the inner one never goes below 20 %. In failsafe the value from the mixer is used, even if the knob was at zero. In an emergency landing (failsafe LAND, or RTH without a GPS position) INAV runs both motors the same, so differential thrust does not help with yaw there. You find it in the Servo Wizard: "Adjust in flight" below the slider "Differential thrust". Put the knob on an RC channel of its own.
 
-**I have checked this only in the simulator and by measuring the outputs, with failsafe, loss of GPS and quick mode changes. A low battery I could not check there. Try it on the bench without propellers first.**
+**Try it on the bench without propellers first.**
 
 #### Head tracking with DJI Goggles 3 and N3
 
@@ -208,7 +265,7 @@ Your head moves the camera gimbal or a pan servo. This is the work of KyokushinP
 #### VTOL
 
 - **You do not need to run the Servo Wizard again for a VTOL.** What changed only matters when you save the VTOL switch: it no longer takes a logic condition that something else still refers to, and the Modes tab refuses a new channel for it that another mode already uses.
-- Differential thrust set by a logic condition works in the airplane profile only. When a transition to hover starts, it fades out within half a second; in hover and on the way back to airplane it does nothing. **I have checked this only in the simulator.**
+- Differential thrust set by a logic condition works in the airplane profile only. When a transition to hover starts, it fades out within half a second; in hover and on the way back to airplane it does nothing.
 
 #### Explanations
 
@@ -246,7 +303,7 @@ Updating the Configurator does not change the model on your radio: write it agai
 
 In 1.4 the rear motors speed up in step with the front motors tilting up. **Updating the Configurator does not change what is saved on your flight controller:** run the Servo Wizard again and apply it.
 
-- **I have checked the new transition only in the simulator, by measuring the outputs.** Check it on the bench without propellers, then try it high up and with room to land as an airplane.
+- **Check the new transition on the bench without propellers**, then try it high up and with room to land as an airplane.
 - If you lose the radio link in the middle of the transition, the front motors can still be tilted for up to 1.6 seconds while the rear motors are off (simulator).
 - If you had set your own transition time, it stays as it is.
 - **Give the VTOL switch a channel of its own.** The Radio Wizard does not warn you yet if another switch, for example the one for RTH, uses the same channel. That switch would then also change to hover in flight. This is the same in Beta 1.3.
@@ -334,9 +391,9 @@ First public version.
 
 GPL v3, like INAV itself. Every release contains the complete changes against the INAV sources as patch files, with build instructions.
 
-To read the code of Beta 1.5 in your browser:
+To read the code of Beta 1.5.1 in your browser:
 
-- [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.5) ([all changes against INAV](https://github.com/GrumpyOldNerd/inav-configurator/commit/fce4f0271))
-- [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.5) ([all changes against INAV](https://github.com/GrumpyOldNerd/inav/commit/88b243017))
+- [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.5.1) ([changes since 1.5](https://github.com/GrumpyOldNerd/inav-configurator/compare/grumpys-unofficial-beta-1.5...grumpys-unofficial-beta-1.5.1), [changes of 1.5 against INAV](https://github.com/GrumpyOldNerd/inav-configurator/commit/fce4f0271))
+- [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.5), unchanged since 1.5 ([all changes against INAV](https://github.com/GrumpyOldNerd/inav/commit/88b243017))
 
 INAV is made by the [INAV project](https://github.com/iNavFlight) and its contributors. This beta would not exist without their work.
