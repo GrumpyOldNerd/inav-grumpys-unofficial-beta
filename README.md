@@ -1,6 +1,17 @@
 # INAV Configurator: Grumpy's Unofficial Beta
 
 > [!CAUTION]
+> ## Safety, all betas up to 1.5
+> **Remove all propellers before you change the mixer or start the Servo Wizard, not only when it asks for it.**
+>
+> - **Fewer motors than before:** Disconnect the ESCs from outputs you no longer use as motors. After the reboot these outputs can drive servos, and an ESC there can get about half throttle.
+> - **Two motors with differential thrust:** Do not skip the motor step ("Keep order and rotation"). With right rudder, the left motor must speed up.
+> - **Flight controller used on a multicopter before:** In the Mixer tab use "Load and apply", not only "Save and Reboot". The roll and pitch sticks must not change the motor speed.
+> - **Flight controller with a VTOL mixer:** Do not run the Servo Wizard for a normal airplane on it. In airplane mode the throttle can then drive a lift motor.
+>
+> The Servo Wizard will be fixed in the next beta.
+
+> [!CAUTION]
 > ## WARNING: TEST BUILD
 > **No warranty of any kind, crashes included. You flash it and you fly it at your own risk.**
 >
