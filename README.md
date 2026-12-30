@@ -2,6 +2,8 @@
 
 > [!CAUTION]
 > ## Safety, all betas up to 1.5
+> **Beta 1.5.1 and earlier: please do not use "Reorder motors" (Outputs tab) for now.** If a message to the flight controller gets lost while it saves, two outputs can end up with the same motor rule, and a multicopter can flip at take-off. If you have used it: remove the propellers and check every motor on its own for place and direction of rotation. The fix comes with 1.5.2.
+>
 > **Please install [Beta 1.5.1](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases/tag/grumpys-unofficial-beta-1.5.1) before you use the Servo Wizard or the Throws Wizard again.** Coming from 1.5, you only need the Configurator, the firmware is the same. Installing it does not change what is saved on your flight controller: remove the propellers and check your model, the changelog of 1.5.1 says what to look for.
 >
 > **Remove all propellers before you change the mixer or start the Servo Wizard, not only when it asks for it.** This also applies to 1.5.1.
