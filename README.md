@@ -25,6 +25,10 @@
 > **Gliders: please keep "nav_fw_soaring_motor_stop" (Advanced Tuning) off in all betas so far.** If it is on and the radio link is lost while Soaring mode is active, the flight controller disarms in the air instead of running your failsafe. INAV has fixed this, the fix is planned for our next firmware.
 >
 > **Airplanes: leave `inav_allow_gps_fix_estimation` off.** It is off by default and can only be switched on in the CLI. If it is on, the GPS fails for more than 7 seconds during a waypoint mission and you move the roll, pitch or yaw stick, the flight controller freezes in flight and no longer reacts to the radio. With `failsafe_stick_threshold = 0` it freezes without touching a stick. To check, type `get inav_allow_gps_fix_estimation` in the CLI. To switch it off, type `set inav_allow_gps_fix_estimation = OFF`, then `save`. This is a known INAV bug (iNavFlight/inav#12410). A fix is proposed there but not merged yet.
+>
+> **Geozones: do not switch ANGLE and NAV ALTHOLD on together.** This concerns you only if you have set up a geozone with an action. With both modes on, an airplane flies through the border of the zone as if it were not there, and NAV RTH does nothing until you switch ANGLE off. **If your model does not react to NAV RTH, switch ANGLE off.** The dead switches can also happen on a multirotor, and in a waypoint mission with ANGLE on. Return to home after a lost radio link still works. With NAV ALTHOLD alone the zone is ignored as well, but NAV RTH works. This is an INAV bug (iNavFlight/inav#12432 and iNavFlight/inav#12394). Fixes are proposed there but not merged yet.
+>
+> **VTOL with logic conditions of your own (1.5 to 1.5.3):** Does one of your conditions use a condition of the VTOL switch, for example to switch a light in hover? Then a second run of the VTOL wizard can move the switch to other slots, and your condition points to an empty one, without a message. The VTOL switch itself works. After the run, check your conditions in the Programming tab before you fly, or do not run the wizard again until the next version.
 
 > [!CAUTION]
 > ## WARNING: TEST BUILD
