@@ -1,18 +1,22 @@
 # INAV Configurator: Grumpy's Unofficial Beta
 
 > [!CAUTION]
-> ## Safety, all betas up to 1.5
-> **Beta 1.5.1 and earlier: please do not use "Reorder motors" (Outputs tab) for now.** If a message to the flight controller gets lost while it saves, two outputs can end up with the same motor rule, and a multicopter can flip at take-off. If you have used it: remove the propellers and check every motor on its own for place and direction of rotation. The fix comes with 1.5.2.
+> ## Safety, all betas up to 1.5.1
+> **Please install [Beta 1.5.2](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases/tag/grumpys-unofficial-beta-1.5.2) before you use the Servo Wizard, the Throws Wizard or "Reorder motors" again.** Coming from 1.5 or 1.5.1, you only need the Configurator, the firmware is the same. Installing it does not change what is saved on your flight controller: remove the propellers and check your model, the changelog of 1.5.1 says what to look for.
 >
-> **Please install [Beta 1.5.1](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases/tag/grumpys-unofficial-beta-1.5.1) before you use the Servo Wizard or the Throws Wizard again.** Coming from 1.5, you only need the Configurator, the firmware is the same. Installing it does not change what is saved on your flight controller: remove the propellers and check your model, the changelog of 1.5.1 says what to look for.
->
-> **Remove all propellers before you change the mixer or start the Servo Wizard, not only when it asks for it.** This also applies to 1.5.1.
+> **Remove all propellers before you change the mixer or start the Servo Wizard, not only when it asks for it.** This also applies to 1.5.1 and 1.5.2.
 >
 > - **Fewer motors than before:** Disconnect the ESCs from outputs you no longer use as motors. After the reboot these outputs can drive servos, and an ESC there can get about half throttle.
 > - **Two motors with differential thrust:** Do not skip the motor step ("Keep order and rotation"). With right rudder, the left motor must speed up.
 > - **Flight controller used on a multicopter before:** In the Mixer tab use "Load and apply", not only "Save and Reboot". The roll and pitch sticks must not change the motor speed.
 > - **Flight controller with a VTOL mixer:** Do not run the Servo Wizard for a normal airplane on it. In airplane mode the throttle can then drive a lift motor.
 > - **Two mixer profiles:** Leave the mixer profile switch on your radio alone while a wizard is open. If it moved while a wizard was writing, the other profile can be overwritten for good, and "Abort and restore" does not bring it back.
+>
+> **1.5.1 has the fixes for these points. Three things were still missing there and come with 1.5.2:**
+>
+> - **Multicopter sorted with "Reorder motors":** If a motor rule got lost while it was written, two outputs can have the same rule, and the multicopter can flip at take-off. Remove the propellers and turn up each motor on its own in the Outputs tab: right place, right direction?
+> - **VTOL after an interrupted "Reorder motors":** The two mixer profiles can have different motor orders, and an output then drives another motor after the transition. Do not fly. Remove the propellers and check each motor, the changelog of 1.5.2 says how.
+> - **A warning after an error:** If the profile switch moved and an answer of the flight controller got lost while a wizard was writing, you may only see an error. Take USB **and** battery off before you save anything in another tab.
 
 > [!CAUTION]
 > ## WARNING: TEST BUILD
@@ -39,12 +43,12 @@ It is a complete Configurator with matching firmware for 295 flight controller t
 
 **Which INAV is inside:** the firmware contains INAV 10.0 RC2 plus the INAV development state of 26 December 2026, the Configurator the state of 27 December 2026. **The final INAV 10.0 can be different** and can have bug fixes that are missing here.
 
-**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.5.1, see the [changelog](#changelog)
+**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.5.2, see the [changelog](#changelog)
 
-**Source code** (GPL v3): [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.5.1) and [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.5) (unchanged since 1.5), see [license and all changes](#source-code-and-license)
+**Source code** (GPL v3): [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.5.2) and [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.5) (unchanged since 1.5), see [license and all changes](#source-code-and-license)
 
 > [!WARNING]
-> **Coming from Beta 1.5?** Install over it, there is nothing to flash.
+> **Coming from Beta 1.5 or 1.5.1?** Install over it, there is nothing to flash.
 >
 > **Coming from Beta 1.4.1 or earlier?** New firmware, please flash it. If you use butterfly, camber or spoilers, run the Servo Wizard again and apply it.
 >
@@ -158,7 +162,7 @@ Everything here is work in progress.
 1. **Back up first:** connect with your current Configurator, enter `diff all` in the CLI and save the text. Note the motor direction and the tables of the Mixer tab.
 2. **Install** the file for your system from the [download page](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases). The files are not signed, so Windows and macOS show a warning.
 3. **Flash:** Firmware Flasher, choose your board, "Load Firmware", switch on **Full chip erase**, "Flash Firmware". The firmware comes with the Configurator, no internet needed.
-   - **Coming from Beta 1.5?** You can skip this step, the firmware is the same.
+   - **Coming from Beta 1.5 or 1.5.1?** You can skip this step, the firmware is the same.
    - **Coming from Beta 1.1 to 1.4.1?** Switch "Full chip erase" **off**, then your settings stay as they are.
    - **No DFU device on an F4 board?** A GPS or receiver on UART1 or UART3 can block the boot loader while it has power. Unplug it for flashing.
    - **Linux:** if the board does not show up in the port list, your user is missing in the group `dialout`: `sudo usermod -aG dialout $USER`, then log out and in again.
@@ -169,9 +173,79 @@ Everything here is work in progress.
 
 The complete instructions are in `README-TESTERS.txt` in every download.
 
-**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.5" in the CLI (`version`, also with 1.5.1) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
+**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.5" in the CLI (`version`, also with 1.5.1 and 1.5.2) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
 
 ## Changelog
+
+### Beta 1.5.2, 31 December 2026
+
+A safety update for "Reorder motors", the Servo Wizard, the VTOL wizard and the Throws Wizard. The firmware is the same as in 1.5 and 1.5.1, so coming from one of these you only need to install the Configurator.
+
+#### Reorder motors: rules are now checked before they are saved
+
+This concerns multicopters whose motors were sorted with "Reorder motors" (Outputs tab) in 1.5.1 or earlier.
+
+The dialog sent the motor rules one by one and saved them without reading them back. If the connection dropped a rule at that moment, two outputs could end up with the same motor rule. The multicopter can then flip at take-off. This is unlikely, but nothing would have told you.
+
+- The dialog now reads all rules back and only saves them if they are right.
+- If something goes wrong, it puts the old rules back or tells you to take the power off.
+- The dialog cannot be closed while it saves. Before, you could close it too early and save half of the new rules with "Save and Reboot".
+- While "Reorder motors" or one of the wizards has written only a part of its rules, no other tab can save. You then see "Not possible now, nothing saved" in the log. The CLI tab stays closed, no new wizard run starts, and the flasher does not flash, back up or restore meanwhile (flashing in DFU mode still works). This stays until all rules are read back, or until you take USB and battery off and connect again. If the message comes once more after that, take the power off a second time.
+- If you close the Configurator in between, connect once before you use the flasher. Only then does it know again that rules are missing.
+- The flight controller can still save by itself, for example with a stick command or when you disarm. So if the Configurator tells you to take USB and battery off, do it right away.
+
+**Did you use "Reorder motors" before? Remove the propellers and check it:** open the Outputs tab, turn up each motor on its own, and compare its place and its direction of rotation with the picture. If one is wrong, load the mixer preset again with "Load and apply" and repeat "Reorder motors" with 1.5.2.
+
+#### VTOL: after an interrupted "Reorder motors"
+
+This only concerns you if "Reorder motors" was cut off on a VTOL in 1.5 or 1.5.1, for example by a lost connection.
+
+The next connection should then have written the old mixer back. This failed, with "The flight controller holds 0 mode ranges at most" in the log. After that, the first mixer profile could keep the new motor order while the second one still had the old one. The switch between the two could be missing as well. After the transition, an output would then drive another motor than before.
+
+- 1.5.2 asks when you connect, writes both profiles and the switch back, reads them back, and restarts.
+- **Did this happen to you? Do not fly.** Remove the propellers, install 1.5.2, connect and answer the question with "Yes". Everything you have changed since then in the mixer, the modes, the servos and the logic conditions is put back too. Then run "Reorder motors" once more.
+- **1.5.2 does not ask, but you are not sure?** Remove the propellers and compare the motor rules of both mixer profiles in the Mixer tab: every motor must be on the same output in both. Then turn up each motor on its own in the Outputs tab.
+
+#### Two mixer profiles: a warning that was missing in 1.5.1
+
+This only concerns you if your flight controller uses two mixer profiles and a switch on your radio changes between them.
+
+If that switch moved while a wizard was writing, 1.5.1 shows a window and tells you to take the power off. If an answer of the flight controller got lost during the same write, that window could be missing, and you only saw an error like "No answer to MSP…". The wizard saved nothing wrong in that case, but wrong rules could stay in the memory of the flight controller until the next power off. Saving in another tab would have kept them.
+
+- The window now also comes after such an error.
+- The Throws Wizard stays locked until this check is through.
+- If the connection is so bad that the check gets no answer either, you still only see the first error.
+
+**What to do if you are not sure, in any version:** after an error while a wizard was writing, take USB **and** battery off before you save anything in another tab. The flight controller then starts with what was saved last. Connect again and go on in the wizard.
+
+**If you did save in another tab after such an error:** remove the propellers, open the Mixer tab and compare both mixer profiles with your model: platform type, motors and servos.
+
+Best leave the profile switch alone until the wizard is through.
+
+#### Armed flight controller: the wizards no longer write
+
+This concerns a run of the Servo Wizard or VTOL wizard that was cut off, for example by a lost connection, if you then armed the model and connected again.
+
+In 1.5.1 and earlier, the wizard could then put the old servo settings and the old mixer back while the flight controller was armed: right after connecting, when you left the wizard, or with "Abort and restore" on a VTOL. The servos could move at that moment.
+
+- While the flight controller is armed, the wizard no longer starts to write a mixer or your old servo settings. It tells you to disarm first. This now goes for "Apply" too.
+- What it still does while armed is to let go: of a servo that it holds itself, and of the MANUAL mode that it has switched on. Then your radio has control again.
+- If the connection was lost while the wizard was moving a servo, that surface can stay where it is until you disarm and use "Abort and restore".
+- After disarming, "Abort and restore" works as before. Use it even if you have taken the power off: some flight controllers save by themselves when you disarm, and then they also keep what the wizard had written.
+
+**In any version: disarm before you connect the Configurator.**
+
+#### VTOL: the wizard asks before it restarts the flight controller
+
+- **After a failed write:** if the restart takes the motor signal away from an output, the wizard now waits until you have ticked "Propeller removed". 1.5.1 restarted right after the message.
+
+#### Other
+
+- **Error messages** in the Servo Wizard and the Throws Wizard showed codes like `&quot;` instead of quotation marks. Names of your own channels are shown correctly as well.
+- **Questions with "Yes" and "No"** now keep the window behind them locked until you answer.
+- **Differential thrust:** ticking "Adjust in flight" could be interrupted by a reload of the Mixer tab if the profile switch moved at that moment. The tab now waits.
+
+**Please keep the propellers off until everything on the bench is right.**
 
 ### Beta 1.5.1, 30 December 2026
 
@@ -393,9 +467,9 @@ First public version.
 
 GPL v3, like INAV itself. Every release contains the complete changes against the INAV sources as patch files, with build instructions.
 
-To read the code of Beta 1.5.1 in your browser:
+To read the code of Beta 1.5.2 in your browser:
 
-- [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.5.1) ([changes since 1.5](https://github.com/GrumpyOldNerd/inav-configurator/compare/grumpys-unofficial-beta-1.5...grumpys-unofficial-beta-1.5.1), [changes of 1.5 against INAV](https://github.com/GrumpyOldNerd/inav-configurator/commit/fce4f0271))
+- [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.5.2) ([changes since 1.5.1](https://github.com/GrumpyOldNerd/inav-configurator/compare/grumpys-unofficial-beta-1.5.1...grumpys-unofficial-beta-1.5.2), [changes of 1.5 against INAV](https://github.com/GrumpyOldNerd/inav-configurator/commit/fce4f0271))
 - [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.5), unchanged since 1.5 ([all changes against INAV](https://github.com/GrumpyOldNerd/inav/commit/88b243017))
 
 INAV is made by the [INAV project](https://github.com/iNavFlight) and its contributors. This beta would not exist without their work.
