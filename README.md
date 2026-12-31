@@ -1,10 +1,10 @@
 # INAV Configurator: Grumpy's Unofficial Beta
 
 > [!CAUTION]
-> ## Safety, all betas up to 1.5.1
-> **Please install [Beta 1.5.2](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases/tag/grumpys-unofficial-beta-1.5.2) before you use the Servo Wizard, the Throws Wizard or "Reorder motors" again.** Coming from 1.5 or 1.5.1, you only need the Configurator, the firmware is the same. Installing it does not change what is saved on your flight controller: remove the propellers and check your model, the changelog of 1.5.1 says what to look for.
+> ## Safety, all betas up to 1.5.2
+> **Please install [Beta 1.5.3](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases/tag/grumpys-unofficial-beta-1.5.3) before you use the Servo Wizard, the Throws Wizard or "Reorder motors" again.** Coming from 1.5, 1.5.1 or 1.5.2, you only need the Configurator, the firmware is the same. Installing it does not change what is saved on your flight controller: remove the propellers and check your model, the changelog of 1.5.1 says what to look for.
 >
-> **Remove all propellers before you change the mixer or start the Servo Wizard, not only when it asks for it.** This also applies to 1.5.1 and 1.5.2.
+> **Remove all propellers before you change the mixer or start the Servo Wizard, not only when it asks for it.** This also applies to 1.5.1, 1.5.2 and 1.5.3.
 >
 > - **Fewer motors than before:** Disconnect the ESCs from outputs you no longer use as motors. After the reboot these outputs can drive servos, and an ESC there can get about half throttle.
 > - **Two motors with differential thrust:** Do not skip the motor step ("Keep order and rotation"). With right rudder, the left motor must speed up.
@@ -17,6 +17,14 @@
 > - **Multicopter sorted with "Reorder motors":** If a motor rule got lost while it was written, two outputs can have the same rule, and the multicopter can flip at take-off. Remove the propellers and turn up each motor on its own in the Outputs tab: right place, right direction?
 > - **VTOL after an interrupted "Reorder motors":** The two mixer profiles can have different motor orders, and an output then drives another motor after the transition. Do not fly. Remove the propellers and check each motor, the changelog of 1.5.2 says how.
 > - **A warning after an error:** If the profile switch moved and an answer of the flight controller got lost while a wizard was writing, you may only see an error. Take USB **and** battery off before you save anything in another tab.
+>
+> **1.5.3 fixes one more point for VTOL models:**
+>
+> - **VTOL, "Reorder motors" or the Servo Wizard was interrupted, and then the power went?** The hover profile can be saved half written: two outputs with the same motor rule, a lift motor without one. Do not fly. Remove the propellers, install 1.5.3, connect with the same computer and have the old mixer written back, see the changelog of 1.5.3.
+>
+> **Gliders: please keep "nav_fw_soaring_motor_stop" (Advanced Tuning) off in all betas so far.** If it is on and the radio link is lost while Soaring mode is active, the flight controller disarms in the air instead of running your failsafe. INAV has fixed this, the fix is planned for our next firmware.
+>
+> **Airplanes: leave `inav_allow_gps_fix_estimation` off.** It is off by default and can only be switched on in the CLI. If it is on, the GPS fails for more than 7 seconds during a waypoint mission and you move the roll, pitch or yaw stick, the flight controller freezes in flight and no longer reacts to the radio. With `failsafe_stick_threshold = 0` it freezes without touching a stick. To check, type `get inav_allow_gps_fix_estimation` in the CLI. To switch it off, type `set inav_allow_gps_fix_estimation = OFF`, then `save`. This is a known INAV bug (iNavFlight/inav#12410). A fix is proposed there but not merged yet.
 
 > [!CAUTION]
 > ## WARNING: TEST BUILD
@@ -43,12 +51,12 @@ It is a complete Configurator with matching firmware for 295 flight controller t
 
 **Which INAV is inside:** the firmware contains INAV 10.0 RC2 plus the INAV development state of 26 December 2026, the Configurator the state of 27 December 2026. **The final INAV 10.0 can be different** and can have bug fixes that are missing here.
 
-**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.5.2, see the [changelog](#changelog)
+**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.5.3, see the [changelog](#changelog)
 
-**Source code** (GPL v3): [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.5.2) and [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.5) (unchanged since 1.5), see [license and all changes](#source-code-and-license)
+**Source code** (GPL v3): [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.5.3) and [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.5) (unchanged since 1.5), see [license and all changes](#source-code-and-license)
 
 > [!WARNING]
-> **Coming from Beta 1.5 or 1.5.1?** Install over it, there is nothing to flash.
+> **Coming from Beta 1.5, 1.5.1 or 1.5.2?** Install over it, there is nothing to flash.
 >
 > **Coming from Beta 1.4.1 or earlier?** New firmware, please flash it. If you use butterfly, camber or spoilers, run the Servo Wizard again and apply it.
 >
@@ -162,7 +170,7 @@ Everything here is work in progress.
 1. **Back up first:** connect with your current Configurator, enter `diff all` in the CLI and save the text. Note the motor direction and the tables of the Mixer tab.
 2. **Install** the file for your system from the [download page](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases). The files are not signed, so Windows and macOS show a warning.
 3. **Flash:** Firmware Flasher, choose your board, "Load Firmware", switch on **Full chip erase**, "Flash Firmware". The firmware comes with the Configurator, no internet needed.
-   - **Coming from Beta 1.5 or 1.5.1?** You can skip this step, the firmware is the same.
+   - **Coming from Beta 1.5, 1.5.1 or 1.5.2?** You can skip this step, the firmware is the same.
    - **Coming from Beta 1.1 to 1.4.1?** Switch "Full chip erase" **off**, then your settings stay as they are.
    - **No DFU device on an F4 board?** A GPS or receiver on UART1 or UART3 can block the boot loader while it has power. Unplug it for flashing.
    - **Linux:** if the board does not show up in the port list, your user is missing in the group `dialout`: `sudo usermod -aG dialout $USER`, then log out and in again.
@@ -173,9 +181,28 @@ Everything here is work in progress.
 
 The complete instructions are in `README-TESTERS.txt` in every download.
 
-**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.5" in the CLI (`version`, also with 1.5.1 and 1.5.2) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
+**Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.5" in the CLI (`version`, also with 1.5.1 to 1.5.3) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
 
 ## Changelog
+
+### Beta 1.5.3, 31 December 2026
+
+A safety update for VTOL models. Nothing changes for multicopters and airplanes with one mixer profile. The firmware is the same as in 1.5, 1.5.1 and 1.5.2, so coming from one of these you only need to install the Configurator.
+
+#### VTOL: two interruptions in a row
+
+This concerns "Reorder motors" and the Servo Wizard on a VTOL, in every beta up to 1.5.2.
+
+Both write two mixer profiles, one after the other. If something interrupts them in the second one, the Configurator writes the old mixer back. While doing that, the flight controller saved the half written profile for a moment. Usually this does not matter, because the old rules replace it right away. But if the power goes in exactly that moment, the half written profile stays. In a test, two outputs then had the rule of the pusher and one lift motor had no rule at all. Such a model can flip at take-off.
+
+- 1.5.3 starts with the profile that is active. A half written one is no longer saved on the way back.
+- If the flight controller does not answer a save command, the Configurator repeats it. A late repeat could save a half written profile as well. It now stops as soon as the way back begins.
+- **Was "Reorder motors" or the Servo Wizard interrupted on your VTOL, and did the flight controller lose its power after that? Do not fly.** Remove the propellers, install 1.5.3 and connect with the same computer. Answer the question with "Yes", or choose "Abort and restore" in the Servo Wizard.
+- **The Configurator offers neither, but you are not sure?** Remove the propellers and compare the motor rules of both mixer profiles in the Mixer tab: every motor must be on the same output in both. Then turn up each motor on its own in the Outputs tab.
+
+#### VTOL switch in the Modes tab
+
+- While mixer rules are written only in part, the switch cannot be saved. The tab now says "Not saved, the flight controller is unchanged". Before, it reported that writing the old state back had failed, which was not true.
 
 ### Beta 1.5.2, 31 December 2026
 
@@ -467,9 +494,9 @@ First public version.
 
 GPL v3, like INAV itself. Every release contains the complete changes against the INAV sources as patch files, with build instructions.
 
-To read the code of Beta 1.5.2 in your browser:
+To read the code of Beta 1.5.3 in your browser:
 
-- [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.5.2) ([changes since 1.5.1](https://github.com/GrumpyOldNerd/inav-configurator/compare/grumpys-unofficial-beta-1.5.1...grumpys-unofficial-beta-1.5.2), [changes of 1.5 against INAV](https://github.com/GrumpyOldNerd/inav-configurator/commit/fce4f0271))
+- [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.5.3) ([changes since 1.5.2](https://github.com/GrumpyOldNerd/inav-configurator/compare/grumpys-unofficial-beta-1.5.2...grumpys-unofficial-beta-1.5.3), [changes of 1.5 against INAV](https://github.com/GrumpyOldNerd/inav-configurator/commit/fce4f0271))
 - [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.5), unchanged since 1.5 ([all changes against INAV](https://github.com/GrumpyOldNerd/inav/commit/88b243017))
 
 INAV is made by the [INAV project](https://github.com/iNavFlight) and its contributors. This beta would not exist without their work.
