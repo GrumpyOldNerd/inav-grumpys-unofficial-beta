@@ -1,8 +1,8 @@
 # INAV Configurator: Grumpy's Unofficial Beta
 
 > [!CAUTION]
-> ## Safety, all betas up to 1.5.3
-> **Please install [Beta 1.5.4](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases/tag/grumpys-unofficial-beta-1.5.4) and flash its firmware before you use the Servo Wizard, the Throws Wizard or "Reorder motors" again.** Installing it does not change what is saved on your flight controller: remove the propellers and check your model, the changelog of 1.5.1 says what to look for.
+> ## Safety, all betas up to 1.5.4
+> **Please install [Beta 1.6](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases/tag/grumpys-unofficial-beta-1.6) and, unless you come from 1.5.4, flash its firmware before you use the Servo Wizard, the Throws Wizard or "Reorder motors" again.** Installing it does not change what is saved on your flight controller: remove the propellers and check your model, the changelog of 1.5.1 says what to look for.
 >
 > **Remove all propellers before you change the mixer or start the Servo Wizard, not only when it asks for it.** This also applies to 1.5.1 and all versions after it.
 >
@@ -20,7 +20,8 @@
 >
 > **1.5.3 fixes one more point for VTOL models:**
 >
-> - **VTOL, "Reorder motors" or the Servo Wizard was interrupted, and then the power went?** The hover profile can be saved half written: two outputs with the same motor rule, a lift motor without one. Do not fly. Remove the propellers, install 1.5.4, connect with the same computer and have the old mixer written back, see the changelog of 1.5.3.
+> - **"Reorder motors" in 1.5 to 1.5.4:** the rotation check could skip a motor. Not sure that you saw every motor turn? Remove the propellers and check the direction of each motor, see the changelog of 1.6.
+> - **VTOL, "Reorder motors" or the Servo Wizard was interrupted, and then the power went?** The hover profile can be saved half written: two outputs with the same motor rule, a lift motor without one. Do not fly. Remove the propellers, install 1.6, connect with the same computer and have the old mixer written back, see the changelog of 1.5.3.
 >
 > **Gliders: switch on "nav_fw_soaring_motor_stop" (Advanced Tuning) only with the firmware of 1.5.4 or later.** With older firmware, if it is on and the radio link is lost while Soaring mode is active, the flight controller disarms in the air instead of running your failsafe. Installing the Configurator is not enough, please flash: `version` in the CLI must end with "Grumpy's Unofficial Beta 1.5.4". Leave `failsafe_throttle_low_delay` at 0, its default. With a higher value it still disarms with the throttle down.
 >
@@ -55,12 +56,12 @@ It is a complete Configurator with matching firmware for 295 flight controller t
 
 **Which INAV is inside:** the firmware contains INAV 10.0 RC2 plus the INAV development state of 26 December 2026 and three later INAV fixes, the Configurator the state of 27 December 2026. **The final INAV 10.0 can be different** and can have bug fixes that are missing here.
 
-**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.5.4, see the [changelog](#changelog)
+**[Download the latest version](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases)**: Beta 1.6, see the [changelog](#changelog)
 
-**Source code** (GPL v3): [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.5.4) and [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.5.4), see [license and all changes](#source-code-and-license)
+**Source code** (GPL v3): [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.6) and [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.5.4), see [license and all changes](#source-code-and-license)
 
 > [!WARNING]
-> **New firmware, please flash it, whatever version you come from.** With "Full chip erase" switched off, your settings stay as they are. Coming from Beta 1.0 or an official INAV, switch it on and restore your backup.
+> **Coming from 1.5.4? Nothing to flash, the firmware is the same.** Coming from any other version, please flash it. With "Full chip erase" switched off, your settings stay as they are. Coming from Beta 1.0 or an official INAV, switch it on and restore your backup.
 >
 > **Coming from Beta 1.4.1 or earlier?** If you use butterfly, camber or spoilers, run the Servo Wizard again and apply it.
 >
@@ -174,6 +175,7 @@ Everything here is work in progress.
 1. **Back up first:** connect with your current Configurator, enter `diff all` in the CLI and save the text. Note the motor direction and the tables of the Mixer tab.
 2. **Install** the file for your system from the [download page](https://github.com/GrumpyOldNerd/inav-grumpys-unofficial-beta/releases). The files are not signed, so Windows and macOS show a warning.
 3. **Flash:** Firmware Flasher, choose your board, "Load Firmware", switch on **Full chip erase**, "Flash Firmware". The firmware comes with the Configurator, no internet needed.
+   - **Coming from Beta 1.5.4?** Skip this step, the firmware is the same.
    - **Coming from Beta 1.1 to 1.5.3?** Switch "Full chip erase" **off**, then your settings stay as they are.
    - **No DFU device on an F4 board?** A GPS or receiver on UART1 or UART3 can block the boot loader while it has power. Unplug it for flashing.
    - **Linux:** if the board does not show up in the port list, your user is missing in the group `dialout`: `sudo usermod -aG dialout $USER`, then log out and in again.
@@ -188,6 +190,39 @@ The complete instructions are in `README-TESTERS.txt` in every download.
 **Keep the beta Configurator and the beta firmware together.** The firmware reports version 10.0.0, but it is not that release. You recognise it by "Grumpy's Unofficial Beta 1.5.4" in the CLI (`version`) and "GRUMPYS UNOFFICIAL BETA" in the OSD. To go back, flash an official firmware with full chip erase and restore your backup.
 
 ## Changelog
+
+### Beta 1.6, 1 January 2027
+
+The firmware is the same as in 1.5.4. Coming from 1.5.4, install the Configurator and you are done. Coming from any other version, please flash the firmware as well.
+
+#### Modes & Radio Wizard: choose the voice
+
+- **"Voice output" is now a list of voices:** None, Default, Peter and Livia. The voice announces the flight modes when you switch to them. It works with the two presets for airplanes, "Maiden & Tuning" and "Flight & Navigation", on the seven EdgeTX radios that have them and on the FrSky X20 series. Custom models have no announcements.
+- **Default** is the EdgeTX voice you know. It speaks Spanish on a radio that is set to Spanish, otherwise English. "English" and "Spanish" are no longer separate entries. Did you write a model with the English voice to a radio set to Spanish before? Then Default stays English there, because files that are already on the radio are not replaced.
+- **Peter and Livia** are new artificial voices made for this beta. They speak English. Their recordings are GPL v3, like the Configurator.
+- **Two downloads to choose from:** the standard one has Default, Peter and Livia. The one **with extra voices** has 16 more: Guy, Michelle and Sara (US English), Libby and Ryan (UK English), Cantonese, Chinese, Chinese (Taiwan), Danish, French, Italian, Korean, Portuguese (Brazil), Russian, Spanish (Chile) and Swedish. Everything else is the same. You can install one over the other.
+- **The extra voices do not cover the new functions of this beta.** Nine of them also lack some flight modes, OSD pages or trim modes. You then hear Default instead, in English, with the Chilean voice in Spanish. French has the fewest recordings of its own: only acro, launch and cruise. Camber, butterfly and the VTOL switch have no announcements yet, in any voice.
+- **The extra voices are not mine.** You find them as free voice packs on [TX Sound Packs](https://txsoundpacks.com/product-category/free/), the site of Scott Schwarz. They were made by the [EdgeTX project](https://github.com/EdgeTX/edgetx-sdcard-sounds/tree/v2.12.3) and its contributors, the Korean one by [siyeongjang](https://github.com/siyeongjang). Thank you! I only matched the loudness and the file format.
+- **Have a look at [TX Sound Packs](https://txsoundpacks.com/), and please shop there if you like what you hear.** There are many more amazing voices for your radio, and you can listen to them first. The free packs there also cover the announcements of the radio itself. The pack called "Amber" there is Default here.
+- Not included from the free packs: the Google TTS ones, because the site does not allow passing them on, GLaDOS and Polish, because I am not sure that I may pass them on, and Czech and German, because they have none or only one of the announcements the wizard uses.
+- **The sound files on your radio stay as they are.** The wizard adds its own files with their own names, nothing is replaced or deleted. The radio's own announcements, such as battery and timer, keep their voice.
+- **To change the voice of a model you already have,** choose the voice and write the model to the radio again. This makes a **new** model. The old one stays as it is and keeps its old voice. Select the new model on the radio and set up the RF module again. Changes you made on the radio itself are not in it. Check every switch without propellers before you fly.
+
+#### "Reorder motors"
+
+- **No motor can be skipped in the rotation check any more.** In 1.5 to 1.5.4, a click on a later motor in the picture or a double click on a button could skip motors. "Save" then appeared, or the double click even pressed it. **Did you sort your motors with one of these versions, and are you not sure that you saw every motor turn? Do not fly. Remove the propellers and check the direction of every motor in the Outputs tab.** Compare it with the arrows in the picture there. Motors you have not checked yet are now grey in the picture.
+- VTOL models have no rotation check in "Reorder motors". Check the direction of their motors yourself, without propellers.
+- All buttons fit into the window without scrolling.
+- If the flight controller refuses to run a motor, the message now also names a Smart ESC that is not ready yet. Wait a moment and try again.
+
+#### Firmware Flasher
+
+- **Another board chosen while one is being flashed:** the firmware loaded for the first board could still be flashed, now to the wrong board. "Flash Firmware" is now switched off and the version list shows the new board at once. Load its firmware when flashing is finished.
+- **A file from your computer that cannot be read:** the firmware loaded before could still be flashed. Nothing is left to flash now: "Flash Firmware" is switched off and the status line says "Firmware not loaded".
+
+#### VTOL
+
+- If the flight controller answers without any mixer rules, the VTOL wizard and "Reorder motors" no longer take that for an empty mixer. They stop. If something was already written, they put the old mixer back. If that fails, the backup stays on your computer: connect again and have it written back before you fly.
 
 ### Beta 1.5.4, 1 January 2027
 
@@ -582,9 +617,9 @@ First public version.
 
 GPL v3, like INAV itself. Every release contains the complete changes against the INAV sources as patch files, with build instructions.
 
-To read the code of Beta 1.5.4 in your browser:
+To read the code of Beta 1.6 in your browser:
 
-- [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.5.4) ([changes since 1.5.3](https://github.com/GrumpyOldNerd/inav-configurator/compare/grumpys-unofficial-beta-1.5.3...grumpys-unofficial-beta-1.5.4), [changes of 1.5 against INAV](https://github.com/GrumpyOldNerd/inav-configurator/commit/fce4f0271))
+- [Configurator](https://github.com/GrumpyOldNerd/inav-configurator/tree/grumpys-unofficial-beta-1.6) ([changes since 1.5.4](https://github.com/GrumpyOldNerd/inav-configurator/compare/grumpys-unofficial-beta-1.5.4...grumpys-unofficial-beta-1.6), [changes of 1.5 against INAV](https://github.com/GrumpyOldNerd/inav-configurator/commit/fce4f0271))
 - [Firmware](https://github.com/GrumpyOldNerd/inav/tree/grumpys-unofficial-beta-1.5.4) ([changes since 1.5](https://github.com/GrumpyOldNerd/inav/compare/grumpys-unofficial-beta-1.5...grumpys-unofficial-beta-1.5.4), [changes of 1.5 against INAV](https://github.com/GrumpyOldNerd/inav/commit/88b243017))
 
 INAV is made by the [INAV project](https://github.com/iNavFlight) and its contributors. This beta would not exist without their work.
